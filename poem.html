@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>반딧불반 시 낭송회 감상 피드백 &amp; 별점 평균표</title>
+<style>
+  :root {
+    --bg: #FAF8F3;
+    --surface: #FFFFFF;
+    --surface-soft: #F3F6F4;
+    --sage: #2F5D50;
+    --sage-light: #E6EFEA;
+    --sage-mid: #4B7D6E;
+    --gold: #D99B26;
+    --gold-bg: #FDF6E3;
+    --gold-border: #EED49B;
+    --ink: #222B28;
+    --muted: #5C6B66;
+    --border: #E1E5DF;
+    --shadow: 0 8px 28px rgba(34, 43, 40, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== Top App Header ===== */
+  .app-header {
+    background: var(--sage);
+    color: #fff;
+    padding: 18px 24px 0;
+    box-shadow: 0 2px 10px rgba(47, 93, 80, 0.18);
+  }
+
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .brand-kicker {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    opacity: 0.85;
+  }
+
+  .brand-title {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .header-meta {
+    font-size: 13px;
+    opacity: 0.9;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+  }
+
+  .tab-btn {
+    border: none;
+    background: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.9);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 10px 10px 0 0;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .tab-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .tab-btn.active {
+    background: var(--bg);
+    color: var(--sage);
+  }
+
+  /* ===== Main Container ===== */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 22px 20px 50px;
+  }
+
+  .view {
+    display: none;
+  }
+
+  .view.active {
+    display: block;
+  }
+
+  /* ===== Controls Toolbar ===== */
+  .toolbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .nav-group, .action-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn:hover {
+    border-color: var(--sage-mid);
+    background: var(--surface-soft);
+  }
+
+  .btn-primary {
+    background: var(--sage);
+    color: #fff;
+    border-color: var(--sage);
+  }
+
+  .btn-primary:hover {
+    background: #244a3f;
+    border-color: #244a3f;
+  }
+
+  .btn-gold {
+    background: var(--gold-bg);
+    color: #825808;
+    border-color: var(--gold-border);
+  }
+
+  .btn-gold:hover {
+    background: #f9ecc9;
+  }
+
+  select.student-select {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--sage);
+    padding: 7px 12px;
+    border-radius: 9px;
+    border: 1.5px solid var(--sage-mid);
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .chip-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .student-chip {
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #FAFBF9;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+
+  .student-chip:hover {
+    border-color: var(--sage-mid);
+    color: var(--sage);
+  }
+
+  .student-chip.active {
+    background: var(--sage);
+    color: #fff;
+    border-color: var(--sage);
+  }
+
+  .hint-text {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ===== Welcome Picker Card ===== */
+  .picker-card {
+    width: 100%;
+    max-width: 960px;
+    background: var(--surface);
+    border: 1px solid #DCD8CC;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 40px 36px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .picker-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, var(--sage) 0%, #568978 55%, var(--gold) 100%);
+  }
+
+  .picker-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--sage);
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+
+  .picker-sub {
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .picker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    gap: 12px;
+  }
+
+  .picker-btn {
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--sage);
+    background: #F6F9F7;
+    border: 1.5px solid #CFE0D7;
+    border-radius: 13px;
+    padding: 15px 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .picker-btn:hover {
+    background: var(--sage);
+    color: #fff;
+    border-color: var(--sage);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(47, 93, 80, 0.18);
+  }
+
+  @keyframes cardFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .feedback-card.animate-in {
+    animation: cardFadeIn 0.28s ease-out;
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* ===== A4 Feedback Card ===== */
+  .card-stage {
+    display: flex;
+    justify-content: center;
+  }
+
+  .feedback-card {
+    width: 100%;
+    max-width: 1040px;
+    background: var(--surface);
+    border: 1px solid #DCD8CC;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 32px 34px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feedback-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, var(--sage) 0%, #568978 55%, var(--gold) 100%);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1.5px dashed #DCE2DC;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+
+  .card-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sage-mid);
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+  }
+
+  .card-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--sage);
+    letter-spacing: -0.02em;
+  }
+
+  .card-title span.poet-name {
+    background: linear-gradient(transparent 62%, #E5EFE9 62%);
+    padding: 0 3px;
+  }
+
+  .card-date {
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* Scores Section */
+  .scores-panel {
+    background: #FBFDFB;
+    border: 1px solid #DDE7E1;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--sage);
+    margin-bottom: 12px;
+  }
+
+  .overall-pill {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--sage);
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .score-box {
+    background: #fff;
+    border: 1px solid #E2EAE5;
+    border-radius: 11px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+
+  .score-domain {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  .score-stars {
+    position: relative;
+    display: inline-block;
+    font-size: 22px;
+    line-height: 1;
+    letter-spacing: 2px;
+    color: #E3DFD3;
+    margin-bottom: 4px;
+  }
+
+  .score-stars-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    color: var(--gold);
+  }
+
+  .score-num {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .hide-nums .score-num,
+  .hide-nums .overall-pill {
+    display: none;
+  }
+
+  /* Awards Section */
+  .awards-panel {
+    background: var(--gold-bg);
+    border: 1px solid var(--gold-border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+  }
+
+  .awards-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #825808;
+    margin-bottom: 10px;
+  }
+
+  .award-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .award-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #4A3916;
+  }
+
+  .award-badge {
+    flex-shrink: 0;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #fff;
+    background: #C48A1D;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-top: 1px;
+  }
+
+  /* Comments Grid */
+  .comments-panel {
+    margin-top: 8px;
+  }
+
+  .comments-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .comment-bubble {
+    background: #FAF8F2;
+    border: 1px solid #EAE5D6;
+    border-left: 4px solid var(--sage-mid);
+    border-radius: 11px;
+    padding: 12px 15px;
+    font-size: 16px;
+    line-height: 1.58;
+    color: #222B28;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .comment-idx {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--sage-light);
+    color: var(--sage);
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  /* Font size toggle levels for classroom display */
+  .feedback-card.font-lg .comment-bubble {
+    font-size: 18px;
+    line-height: 1.6;
+    padding: 13px 16px;
+  }
+  .feedback-card.font-lg .comment-idx {
+    width: 24px;
+    height: 24px;
+    font-size: 12.5px;
+  }
+  .feedback-card.font-xl .comments-grid {
+    grid-template-columns: 1fr;
+  }
+  .feedback-card.font-xl .comment-bubble {
+    font-size: 21px;
+    line-height: 1.62;
+    padding: 15px 18px;
+  }
+  .feedback-card.font-xl .comment-idx {
+    width: 26px;
+    height: 26px;
+    font-size: 13.5px;
+  }
+
+  .card-footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #ECECE5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ===== Print All Container ===== */
+  #print-all-container {
+    display: none;
+  }
+
+  /* ===== Teacher Lock Card ===== */
+  .lock-card {
+    max-width: 440px;
+    margin: 40px auto 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 34px 28px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lock-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--sage) 0%, var(--gold) 100%);
+  }
+
+  .lock-icon {
+    font-size: 38px;
+    margin-bottom: 8px;
+  }
+
+  .lock-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--sage);
+    margin-bottom: 6px;
+  }
+
+  .lock-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .lock-form {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .lock-input {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    width: 170px;
+    outline: none;
+  }
+
+  .lock-input:focus {
+    border-color: var(--sage-mid);
+  }
+
+  .lock-error {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #B43B3B;
+    min-height: 20px;
+  }
+
+  /* ===== Averages Table View ===== */
+  .table-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .table-toolbar {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #FCFCFA;
+  }
+
+  .search-input {
+    font-family: inherit;
+    font-size: 13.5px;
+    padding: 8px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    width: 240px;
+    outline: none;
+  }
+
+  .search-input:focus {
+    border-color: var(--sage-mid);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table.avg-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  table.avg-table thead th {
+    background: var(--sage-light);
+    color: var(--sage);
+    font-weight: 800;
+    padding: 12px 10px;
+    text-align: center;
+    border-bottom: 1.5px solid #CFE0D7;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  table.avg-table thead th:hover {
+    background: #DAE8E0;
+  }
+
+  table.avg-table thead th .sort-arrow {
+    font-size: 10px;
+    margin-left: 3px;
+    opacity: 0.7;
+  }
+
+  table.avg-table tbody tr {
+    border-bottom: 1px solid #EFECE4;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+
+  table.avg-table tbody tr:hover {
+    background: #F6F9F7;
+  }
+
+  table.avg-table tbody td {
+    padding: 10px;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  table.avg-table tbody td.name-cell {
+    font-weight: 800;
+    color: var(--sage);
+  }
+
+  table.avg-table tbody td.overall-cell {
+    font-weight: 800;
+    color: #1F443A;
+    background: #F7FAF8;
+  }
+
+  table.avg-table tbody td.awards-cell {
+    text-align: left;
+  }
+
+  .mini-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--gold-bg);
+    color: #825808;
+    border: 1px solid var(--gold-border);
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin: 2px 3px 2px 0;
+    white-space: nowrap;
+  }
+
+  .summary-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .kpi-value {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--sage);
+  }
+
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  @media (max-width: 720px) {
+    .score-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .comments-grid {
+      grid-template-columns: 1fr;
+    }
+    .summary-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .feedback-card {
+      padding: 22px 18px 20px;
+    }
+  }
+
+  /* ===== Print Optimization (A4 1인 1장) ===== */
+  @page {
+    size: A4 portrait;
+    margin: 10mm 10mm;
+  }
+
+  @media print {
+    body {
+      background: #fff !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .app-header,
+    .toolbar,
+    .table-toolbar,
+    .no-print {
+      display: none !important;
+    }
+    .container {
+      max-width: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .feedback-card {
+      max-width: none !important;
+      box-shadow: none !important;
+      border: 1px solid #C9D2CC !important;
+      border-radius: 10px !important;
+      padding: 18px 20px 16px !important;
+      page-break-inside: avoid;
+    }
+    .card-header {
+      padding-bottom: 10px !important;
+      margin-bottom: 12px !important;
+    }
+    .card-title {
+      font-size: 22px !important;
+    }
+    .scores-panel {
+      padding: 10px 12px !important;
+      margin-bottom: 11px !important;
+    }
+    .awards-panel {
+      padding: 9px 12px !important;
+      margin-bottom: 11px !important;
+    }
+    .comments-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 6px !important;
+    }
+    .comment-bubble {
+      padding: 6px 9px !important;
+      font-size: 12px !important;
+      line-height: 1.4 !important;
+      gap: 7px !important;
+    }
+    .comment-idx {
+      width: 18px !important;
+      height: 18px !important;
+      font-size: 10.5px !important;
+    }
+    .card-footer {
+      margin-top: 10px !important;
+      padding-top: 7px !important;
+    }
+
+    body.print-all-mode #app-root {
+      display: none !important;
+    }
+    body.print-all-mode #print-all-container {
+      display: block !important;
+    }
+    body.print-all-mode .print-page {
+      page-break-after: always;
+      break-after: page;
+    }
+    body.print-all-mode .print-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="app-root">
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-kicker">6-2 국어 · 6. 시와 이야기로 표현해요</span>
+          <h1 class="brand-title">반딧불반 시 낭송회 감상 피드백</h1>
+        </div>
+        <div class="header-meta">2026. 12. 23. · 참여 학생 21명</div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="cards" role="tab">💌 학생별 1장 피드백 카드</button>
+        <button class="tab-btn" id="tab-table-btn" data-tab="table" role="tab">🔒 교사용 별점 평균표</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Tab 1: Student Feedback Cards -->
+    <section id="view-cards" class="view active">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="nav-group">
+            <button class="btn" id="btn-home" title="이름 선택 화면으로 돌아가기">🏠 이름 선택으로</button>
+            <button class="btn" id="btn-prev" title="이전 학생 (←)">◀ 이전</button>
+            <select class="student-select" id="student-select" aria-label="학생 선택"></select>
+            <button class="btn" id="btn-next" title="다음 학생 (→)">다음 ▶</button>
+            <span class="hint-text">키보드 ← / → 로 이동할 수 있어요</span>
+          </div>
+          <div class="action-group">
+            <button class="btn" id="btn-font-size" title="화면 감상 글자 크기 조절">🔤 글자: 기본 (16px)</button>
+            <button class="btn btn-gold" id="btn-toggle-nums">⭐ 별점 숫자 숨기기</button>
+            <button class="btn" id="btn-print-one">🖨️ 현재 학생 카드 인쇄</button>
+            <button class="btn btn-primary" id="btn-print-all">🖨️ 21명 전체 일괄 인쇄 (1인 1장)</button>
+          </div>
+        </div>
+        <div class="chip-bar" id="chip-bar"></div>
+      </div>
+
+      <div class="card-stage" id="card-stage"></div>
+    </section>
+
+    <!-- Tab 2: Class Averages Table (Password Protected) -->
+    <section id="view-table" class="view">
+      <div id="table-lock-screen" class="lock-card">
+        <div class="lock-icon">🔒</div>
+        <h2 class="lock-title">교사용 전용 영역입니다</h2>
+        <p class="lock-sub">전체 별점 평균표를 보려면 비밀번호를 입력해 주세요.</p>
+        <form class="lock-form" id="lock-form" autocomplete="off">
+          <input type="password" inputmode="numeric" class="lock-input" id="lock-input" placeholder="비밀번호" aria-label="교사용 비밀번호" />
+          <button type="submit" class="btn btn-primary">확인</button>
+        </form>
+        <div class="lock-error" id="lock-error" role="alert"></div>
+      </div>
+
+      <div id="table-content" style="display:none;">
+        <div class="summary-strip" id="summary-strip"></div>
+
+        <div class="table-card">
+          <div class="table-toolbar">
+            <div class="nav-group">
+              <input type="search" class="search-input" id="search-input" placeholder="학생 이름으로 검색..." />
+              <span class="hint-text">학생 행을 클릭하면 피드백 카드로 이동해요</span>
+            </div>
+            <div class="action-group">
+              <button class="btn" id="btn-relock">🔒 다시 잠그기</button>
+              <button class="btn btn-primary" id="btn-export-csv">📥 CSV 다운로드</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="avg-table" id="avg-table">
+              <thead>
+                <tr>
+                  <th data-sort="name">이름 <span class="sort-arrow">▲</span></th>
+                  <th data-sort="response_count">응답 수 <span class="sort-arrow"></span></th>
+                  <th data-sort="d0">생생한 경험 <span class="sort-arrow"></span></th>
+                  <th data-sort="d1">반짝이는 표현 <span class="sort-arrow"></span></th>
+                  <th data-sort="d2">마음의 울림 <span class="sort-arrow"></span></th>
+                  <th data-sort="d3">낭송과 분위기 <span class="sort-arrow"></span></th>
+                  <th data-sort="overall_avg">종합 평균 (3.0) <span class="sort-arrow"></span></th>
+                  <th data-sort="score_12">12점 환산 <span class="sort-arrow"></span></th>
+                  <th data-sort="total_votes">시상 추천 득표 <span class="sort-arrow"></span></th>
+                </tr>
+              </thead>
+              <tbody id="avg-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Hidden container used only when printing all 21 cards -->
+<div id="print-all-container"></div>
+
+<script id="app-data" type="application/json">{"meta": {"class_name": "반딧불반", "title": "6-2 국어 · 6. 시와 이야기로 표현해요 - 시 낭송회 감상 평가", "date": "2026. 12. 23.", "student_count": 21, "total_evaluations": 420}, "domain_names": ["생생한 경험", "반짝이는 표현", "마음의 울림", "낭송과 분위기"], "students": [{"name": "권하윤", "response_count": 20, "domain_avgs": [2.3, 2.0, 1.9, 2.15], "overall_avg": 2.09, "score_12": 8.35, "awards": [], "total_votes": 0, "anon_comments": ["귤 12개를 다 먹은 이야기가 정말 재밌었어요.", "‘행복한 내 배’라는 표현이 유쾌했어요.", "‘친구 덕분에 행복한 내 배’라는 구절이 유쾌했어요.", "읽으면서 웃음이 나올 만큼 정말 재미있었어요! 비유 표현도 살짝 더하면 더 멋질 거예요.", "경험을 잘 떠올려 적은 것 같아요.", "배경 음악을 잘 넣은 것 같아요.", "귤이 2개에서 4개로 늘어나는 장면이 재미있었어요.", "‘친구 덕분에 행복한 내 배’라는 표현이 재밌어요.", "‘친구 덕분에 행복한 내 배’라는 표현이 유쾌했어요.", "‘친구 덕분에 행복한 내 배’라는 표현이 유쾌했어요.", "‘친구 덕분에 행복한 내 배’라는 구절이 웃기고 좋아요.", "즐거운 분위기가 잘 살아났어요! 다음에는 비유적인 표현을 조금 더 넣어 보면 더욱 빛날 것 같아요.", "시 전체의 분위기가 재미있었어요.", "‘친구 덕분에 행복한 내 배’라는 표현이 재밌었어요.", "분위기가 글과 잘 어울려서 좋았어요.", "비슷한 경험도 나만의 시선으로 유쾌하게 잘 살렸어요!", "‘주먹만 한 귤 한 개’처럼 재밌었던 경험을 잘 표현했어요.", "‘귤 열두 개’라는 장면이 재밌었어요.", "경험이 생생하게 담겼어요.", "‘친구 덕분에 행복한 내 배’라는 표현이 정말 웃겼어요."]}, {"name": "김강율", "response_count": 20, "domain_avgs": [2.65, 2.1, 1.95, 2.2], "overall_avg": 2.23, "score_12": 8.9, "awards": [], "total_votes": 0, "anon_comments": ["경험을 잘 나타낸 것 같아요.", "‘개미처럼 같이 협동하면 무엇이든 할 수 있다’는 메시지가 좋았어요.", "‘힘들게 1등을 따낸 우리!’에서 뿌듯함이 전해졌어요.", "‘같이 협동하면 해낼 수 있더라’는 메시지가 멋졌어요.", "힘들게 1등을 따낸 뿌듯함이 잘 느껴져 좋았어요.", "‘개미처럼 우리도 같이 협동하면 무엇이든 할 수 있다’가 멋졌어요.", "힘들게 1등을 따낸 이야기가 멋졌어요.", "같이 협동하면 든든하고 좋다는 마음이 잘 느껴졌어요.", "‘개미’라고 비유를 잘한 것 같아요.", "‘이미 졌을지도’라는 구절이 긴장감 있었어요.", "‘개미처럼 우리도 같이 협동하면 무엇이든지’로 협동한 경험을 잘 표현했어요.", "‘개미’로 협동을 표현한 게 좋았어요.", "‘개미’에 비유한 게 좋아요.", "협동한 것을 개미로 비유한 것이 아주 잘 어울렸어요.", "‘개미처럼 우리도 같이 협동하면 무엇이든지 할 수 있더라’는 구절이 멋졌어요.", "시와 배경 음악이 잘 어울렸고, 열심히 연습하는 친구들을 ‘개미’에 비유한 게 인상 깊었어요.", "‘개미처럼 우리도 같이 협동하면 무엇이든 할 수 있다’는 구절이 인상 깊었어요.", "노력 끝에 1등을 따낸 뿌듯함이 잘 느껴졌어요.", "그때의 장면과 배경이 눈앞에 그려졌어요.", "비유적 표현을 잘 쓴 것 같아요."]}, {"name": "김솔찬", "response_count": 20, "domain_avgs": [2.1, 2.2, 2.3, 2.15], "overall_avg": 2.19, "score_12": 8.75, "awards": [{"category": "최고의 시인상", "votes": 1, "summary": "친구의 소중함과 채워지지 않는 '빈칸'의 의미를 깊이 깨닫게 해 줌."}, {"category": "작품상", "votes": 1, "summary": "자신의 실제 경험과 감정을 진솔하게 잘 담아냄."}, {"category": "표현상", "votes": 2, "summary": "친구의 빈자리를 '빈칸'으로 비유하고 책가방에 빗댄 감각적 표현이 창의적임."}, {"category": "태도상", "votes": 1, "summary": "시의 분위기와 잘 어울리는 배경 음악을 효과적으로 선택해 낭송함."}], "total_votes": 5, "anon_comments": ["‘빈칸’이라는 비유가 마음에 남았어요.", "‘여기에 넣어도 더 안 들어가는데’라는 표현이 감성적이었어요.", "점점 크며 소중함을 깨닫는다는 내용이 감동적이었어요.", "씁쓸하고 소중한 마음을 잘 표현했어요.", "점점 크면서 빈칸의 소중함이 느껴지는 시였어요.", "시와 음악이 잘 어울려요.", "비유적 표현이 창의적이었고, 친구와 헤어지는 쓸쓸함이 감성적으로 느껴져서 좋았어요.", "‘빈칸이 비워져 있다’는 표현이 좋아요.", "‘채워지지 않는’ 빈칸에 대한 마음이 잘 전해졌어요.", "채워지지 않는 빈칸에 대한 표현이 인상 깊었어요.", "점점 소중함을 깨닫는 마음이 따뜻하게 전해졌어요.", "감성적인 내용이 마음에 와닿았어요.", "감정이 실감 나게 전해졌어요.", "‘빈칸’이라고 비유를 잘한 것 같아요.", "빈칸의 소중함이 느껴지는 감성적인 시였어요.", "배경 음악이랑 글이 잘 어울렸어요.", "빈칸이 채워지지 않는다는 비유가 좋았어요.", "‘그 빈칸이 아무렇지도 않았지만 점점 크더라’가 마음을 울렸어요.", "친구의 빈자리를 ‘빈칸’으로 표현한 게 좋아요.", "‘아무리 내 모든 걸 넣어도 다 들어가진 않는다’가 마음에 와닿았어요."]}, {"name": "김시아", "response_count": 20, "domain_avgs": [1.6, 2.0, 2.25, 1.9], "overall_avg": 1.94, "score_12": 7.75, "awards": [{"category": "표현상", "votes": 1, "summary": "누군가는 싫어할 수도 있는 동물의 시선으로 따뜻한 메시지를 비유적으로 잘 표현함."}], "total_votes": 1, "anon_comments": ["‘이젠 혼자가 아니라는 말’이 마음을 울렸어요.", "동물을 따뜻한 마음으로 감싸며 표현한 게 좋아요.", "긴 여운을 남기는 시였어요.", "‘이젠 혼자가 아니라’라는 구절이 따뜻했어요.", "‘나도 쥐야’라는 구절이 공감되고 감정을 잘 나타냈어요.", "마음을 울리는 감동이 있어서 좋았어요.", "‘이젠 혼자가 아니더라’라는 구절이 따뜻했어요.", "상상력이 돋보이는 이야기로 정말 잘 썼어요!", "동물들을 잘 선택해서 시를 쓴 것 같아요.", "‘모두가 좋아할 순 없잖아’라는 구절이 깊은 울림을 주었어요.", "동물 입장에서 건넨 질문이 깊은 생각을 하게 했어요.", "쥐, 뱀, 개구리를 따뜻한 시선으로 바라본 게 인상 깊었어요.", "‘이젠 혼자가 아니더라’라는 구절이 따뜻했어요.", "누군가 싫어할 수도 있는 동물을 따뜻하게 바라본 시선이 좋았어요.", "동물을 사람처럼 표현한 게 아주 잘했어요.", "쥐를 주인공으로 선택한 아이디어가 인상 깊었어요.", "‘이젠 혼자가 아니더라’라는 구절이 따뜻했어요.", "친구를 동물에 비유한 것이 좋았고, 서로 위로해 주는 모습이 따뜻하고 인상 깊었어요.", "여운이 오래 남았어요.", "글의 이야기 흐름이 자연스럽고 좋았어요."]}, {"name": "백승현", "response_count": 20, "domain_avgs": [2.6, 2.25, 2.45, 2.25], "overall_avg": 2.39, "score_12": 9.55, "awards": [{"category": "최고의 시인상", "votes": 2, "summary": "아홉 달 동안 함께한 고양이에 대한 그리움을 풍부한 비유와 생생한 경험으로 담아냄."}, {"category": "작품상", "votes": 3, "summary": "고양이와의 추억과 그리운 마음을 장면이 눈앞에 그려질 만큼 생생하고 섬세하게 표현함."}, {"category": "태도상", "votes": 1, "summary": "시의 그리운 분위기에 맞춰 진심을 담아 낭송함."}], "total_votes": 6, "anon_comments": ["‘그 계절에 다시 돌아오나’라는 구절이 마음을 울렸어요.", "경험을 잘 살려 썼어요.", "‘낚싯대 없는 낚시꾼’이라는 표현이 좋아요.", "‘만나고 싶은 너’라는 제목과 마음이 잘 전해졌어요.", "‘그 계절에 돌아와 주려나’라는 구절이 아름다웠어요.", "고양이를 떠올리게 하는 ‘그 계절로 돌아와 주렴’이라는 문장이 감동적이었어요.", "‘그 계절에 돌아와 주겠니’라는 구절이 정말 감동적이었어요.", "분위기와 배경 음악이 아주 좋았어요.", "‘낚싯대 없는 낚시꾼’이라는 비유가 인상 깊었어요.", "‘딱 한 번만 처음 만났던 그 계절로 돌아와 주렴’이라는 구절이 기억에 남아요.", "그리운 마음이 진하게 전해지는 구절이었어요.", "그리운 이야기가 마음에 깊이 남았어요.", "‘딱 한 번만 처음 만났던 그 계절에 돌아오면 좋겠다’가 감동적이었어요.", "그립고 슬픈 마음을 잘 표현했어요.", "여운이 오래 남았어요.", "길고양이를 그리워하는 마음이 잘 전해져 뭉클했어요.", "‘딱 한 번만 더 만나면…’이라는 간절한 마음이 와닿았어요.", "‘물이 없는 해수욕장, 낚싯대 없는 낚시’라는 비유가 아주 멋졌어요.", "고양이를 그리워하는 마음이 진심으로 느껴져서 정말 좋았어요.", "그리워하는 마음이 잔잔하게 전해졌어요."]}, {"name": "서우진", "response_count": 20, "domain_avgs": [2.2, 2.15, 1.85, 2.15], "overall_avg": 2.09, "score_12": 8.35, "awards": [{"category": "표현상", "votes": 2, "summary": "스마트폰 액정이 깨진 모습을 가지가 뻗은 '나무'에 비유한 창의적인 표현이 돋보임."}, {"category": "태도상", "votes": 1, "summary": "진지하고 성실한 태도와 차분한 목소리로 끝까지 집중해 낭송함."}], "total_votes": 3, "anon_comments": ["배경 음악이 시와 잘 어울렸어요.", "‘나무’로 표현을 잘한 것 같아요.", "‘살려 달라는 휴대폰’이라는 의인화가 인상 깊었어요.", "깨진 화면을 ‘나무’로 표현한 것이 좋아요.", "‘살려달라 소리치는 휴대폰’이라는 표현이 인상 깊었어요.", "‘살려 달라 소리치는 휴대폰’이라는 표현이 생생했어요.", "휴대폰을 보며 느낀 마음을 정말 잘 표현했어요.", "액정이 깨진 것을 ‘나무’로 비유한 표현이 정말 인상 깊고 좋았어요.", "중요한 것을 잃어버릴 뻔한 경험과 긴장감이 잘 느껴졌어요.", "배경화면이 부서진 모습을 정말 잘 표현했어요.", "‘내 손에 미끄러진 휴대폰’ 장면이 실감 났어요.", "나도 휴대폰 액정이 깨진 적이 있어서 공감이 많이 되었어요.", "나뭇가지처럼 액정이 깨졌다는 비유가 아주 좋았어요.", "‘배경화면이 나무로 바꼈네’라는 비유가 인상 깊었어요.", "표현을 아주 잘 썼어요.", "‘배경화면이 나무로 바꼈네’라는 표현이 좋아요.", "긴장감이 살아 있는 좋은 시였어요.", "‘살려달라 소리치는 휴대폰’이라는 표현이 생생했어요.", "‘배경화면이 나무로 바뀌었네!’라는 비유가 멋졌어요.", "‘배경화면이 나무로 바꼈네’라는 표현이 인상 깊었어요."]}, {"name": "서준영", "response_count": 20, "domain_avgs": [2.1, 2.26, 1.75, 2.4], "overall_avg": 2.13, "score_12": 8.51, "awards": [{"category": "최고의 시인상", "votes": 1, "summary": "배추흰나비를 '작은 초록 친구'로 빗대고 '요리조리' 같은 감각적 표현으로 감성적인 시를 완성함."}, {"category": "작품상", "votes": 2, "summary": "배추흰나비를 보내는 장면과 감정을 생생하고 따뜻한 시선으로 담아냄."}, {"category": "표현상", "votes": 1, "summary": "다양한 비유와 감각적 표현을 적절히 어우러지게 사용함."}, {"category": "태도상", "votes": 3, "summary": "배경 음악과 잘 어울리는 차분하고 또렷한 목소리로 시의 내용을 이해하기 쉽게 낭송함."}], "total_votes": 7, "anon_comments": ["‘애벌레’라는 표현이 좋았어요.", "배경 음악과 시가 잘 어울렸어요.", "‘갈 때만큼은 똑바로 바라볼 수 있었던 친구’라는 구절이 그때의 경험을 잘 표현했어요.", "‘갈 때만큼은 똑바로 쳐다볼 수 있던 친구’가 기억에 남아요.", "‘얼음장처럼 가만히 있는 친구’라는 표현이 기억에 남아요.", "자신의 경험을 잘 떠올려 쓴 것이 좋아요.", "배추흰나비를 사람처럼 표현한 게 좋아요.", "슬픈 감정을 잘 표현한 것 같아요.", "‘번개처럼 예고 없이 찾아온 이별’처럼 친근한 이별을 잘 표현해서 좋았어요.", "배추흰나비를 ‘작은 초록 친구’로 비유한 게 좋았고, 날아다니는 모습을 ‘요리조리’라는 의태어로 표현한 게 인상 깊었어요.", "비유적 표현을 아주 잘했어요.", "‘초록색인 친구’라는 비유가 인상 깊었어요.", "배추흰나비를 ‘작은 초록 친구’로 빗댄 것이 좋았어요.", "색깔로 감정을 표현한 구절이 기억에 남아요.", "‘번개처럼 예고 없이 찾아온 이별’이라는 구절이 인상 깊었어요.", "‘갈 때만큼은 똑바로 쳐다볼 수 있었던 친구’라는 구절이 좋았어요.", "뜻깊은 이야기가 담겨 있어서 좋았어요.", "시와 잘 어울리게 낭송했어요.", "‘친구’라는 말로 계속 끝나는 게 진짜 시 같아서 좋았어요.", "‘멀리서 떠났더라도’라는 구절이 마음에 남아요."]}, {"name": "서효진", "response_count": 20, "domain_avgs": [2.05, 1.85, 1.85, 2.15], "overall_avg": 1.98, "score_12": 7.9, "awards": [{"category": "최고의 시인상", "votes": 1, "summary": "차에 불이 난 긴박하고 놀란 순간의 마음을 생생하게 전해 공감을 줌."}, {"category": "작품상", "votes": 3, "summary": "차에 불이 났던 순간의 긴박한 상황과 주변 소리를 그림과 시로 무척 실감 나게 표현함."}], "total_votes": 4, "anon_comments": ["‘처음 본 불이라 더 무서웠나 봐’라는 구절이 생생했어요.", "적막과 두려움이 글에서 잘 느껴져서 좋았고, ‘철컥철컥’ 같은 의성어가 감성적이었어요.", "비유적 표현을 잘 사용했어요.", "‘활활 불이 타오르네’라는 구절이 생생했어요.", "‘머리가 하얘지더라’라는 표현이 생생했어요.", "처음 본 불이 무서웠던 감정이 잘 전해졌어요.", "‘더 무서웠나 봐’라는 구절이 실감 났어요.", "‘활활 불’ 장면에서 얼마나 놀라고 무서웠을지 잘 느껴졌어요.", "감각적 표현을 많이 쓴 게 좋아요.", "실제 이야기라서 느낌이 더 잘 와닿았어요.", "현장감이 생생하게 느껴지는 구절이었어요.", "‘긴장되는 면담이랑 같네’처럼 비유를 적절하게 잘 썼어요.", "경험을 잘 표현한 것 같아요.", "노래와 시가 잘 어울려요.", "‘처음 본 불이라 더 무서웠나 봐’라는 구절이 실감 났어요.", "특별한 경험으로 시를 쓴 게 인상 깊었어요.", "긴장되고 무서웠던 감정을 생생하게 잘 표현했어요.", "비유적 표현이 좋았어요.", "‘나쁜 연기’라는 표현이 실감 났어요.", "시의 분위기를 잘 살렸어요."]}, {"name": "신은결", "response_count": 20, "domain_avgs": [2.3, 1.9, 1.85, 2.05], "overall_avg": 2.02, "score_12": 8.1, "awards": [{"category": "표현상", "votes": 1, "summary": "'금 같은 내 시간', '내 눈에서 흐르는 비' 등 아름답고 감성적인 비유를 잘 사용함."}], "total_votes": 1, "anon_comments": ["할로윈에 비가 온 아쉬운 마음이 잘 전해졌어요.", "‘할로윈 아침 심장이 두근두근’이라는 구절이 설레고 좋았어요.", "‘할로윈에 비라니!’처럼 경험을 잘 나타낸 것 같아요.", "할로윈의 분위기가 잘 느껴졌어요.", "‘내 눈에서 흐르는 비’라는 표현이 좋았어요.", "‘내 눈에서 흐르는 비’라는 표현이 멋져요. 목소리를 조금만 더 크게 들려주면 감동이 더 잘 전해질 것 같아요!", "할로윈으로 표현한 게 좋았어요.", "비가 와서 밖에 못 나가는 상황을 ‘텐트에서 불청객이 두드렸다’로 표현한 게 멋진 비유였어요.", "할로윈을 기다리는 마음이 잘 전해졌어요.", "‘내 눈에서 흐르는 비’라는 표현이 아름다웠어요.", "노래와 잘 어울려요.", "‘내 눈에서 흐르는 비’라는 비유가 멋졌어요.", "할로윈에 비가 온 경험이 생생하게 담겼어요.", "시 내용이 좋았어요! 분위기에 맞는 배경 음악을 고르면 더 멋지게 들릴 거예요.", "‘꿈같은 내 시간’이라는 표현이 인상 깊었어요.", "‘내 눈에서 흐르는 비’라는 표현이 감성적이었어요.", "설레는 마음이 따뜻하게 전해졌어요.", "‘밖에서 그것이 우리 텐트를 두드린다’라는 표현이 실감 났어요.", "‘비가 두드린다’라는 표현이 좋았어요.", "배경 음악과 잘 어울리게 낭송했어요."]}, {"name": "이아윤", "response_count": 20, "domain_avgs": [2.6, 2.1, 2.45, 2.4], "overall_avg": 2.39, "score_12": 9.55, "awards": [{"category": "최고의 시인상", "votes": 2, "summary": "산타의 비밀을 알게 된 순간의 솔직하고 아쉬운 감정을 공감 가게 잘 표현함."}, {"category": "작품상", "votes": 1, "summary": "산타의 비밀을 알게 된 상황을 자세히 설명하고 실감 나게 표현함."}, {"category": "표현상", "votes": 1, "summary": "독자의 마음을 사로잡는 공감을 끌어내는 표현이 인상적임."}, {"category": "태도상", "votes": 2, "summary": "적당한 목소리와 바른 자세, 시 분위기에 어울리는 배경 음악으로 안정감 있게 낭송함."}], "total_votes": 6, "anon_comments": ["‘그제야 알았다, 산타는 없다고’가 강렬하게 남았어요.", "제목과 내용이 아주 잘 어울려요.", "경험을 실감 나게 표현했어요.", "산타에 관한 기억이 공감되었어요.", "산타가 없다는 걸 알았을 때의 마음을 잘 담았어요.", "‘그제야 알았어 산타는 없다’처럼 깜짝 놀란 경험을 잘 나타냈어요.", "산타가 없다는 걸 알았을 때의 마음이 잘 전해졌어요.", "‘그제야 알았어 산타는 없다고’라는 구절이 강렬했어요.", "‘그제야 알았어 산타는 없다고’가 인상 깊었어요.", "경험을 실감 나게 잘 담았어요.", "‘비밀을 알게 된 난 베개에 머리를 박고 엉엉엉’이라는 구절이 실감 났어요.", "‘그제야 알았어 산타는 없다고’라는 구절이 강렬했어요.", "‘산타는 없다고’ 깨달은 순간이 인상 깊었어요.", "그때 느꼈을 놀라고 속상한 마음이 생생하게 전해졌어요.", "경험이 생생하게 느껴졌어요.", "크리스마스에 산타가 없다는 걸 알게 된 마음이 공감되었어요.", "시에 공감이 많이 되었어요.", "경험이 자세하고 배경과 분위기가 아주 잘 어우러져서 좋았어요! 비유 표현도 더해 보면 더 멋질 거예요.", "‘이래서 눈치 빠른 어린이는 싫다니까’가 떠올랄 만큼 실감 났어요!", "‘베개에 머리를 박고 싱숭생숭’이라는 표현이 실감 났어요."]}, {"name": "이정인", "response_count": 20, "domain_avgs": [2.6, 2.1, 1.8, 2.15], "overall_avg": 2.16, "score_12": 8.65, "awards": [{"category": "작품상", "votes": 1, "summary": "자신의 경험을 생생하고 재미있게 잘 풀어냄."}, {"category": "표현상", "votes": 1, "summary": "모기향처럼 어지러운 느낌 등 다채로운 비유적 표현을 잘 활용함."}, {"category": "태도상", "votes": 1, "summary": "유쾌하고 재밌는 시의 분위기를 생동감 넘치는 목소리로 잘 살려 낭송함."}], "total_votes": 3, "anon_comments": ["‘날아와 내 이마를 때렸어’라는 장면이 생생했어요.", "‘복숭아처럼 빨개진 내 볼’이라는 비유가 좋았어요.", "‘정말 힘든 아침이네’라는 구절이 공감되었어요.", "장면이 눈앞에 그려져서 재밌고 웃겼어요.", "힘들었던 순간을 잘 표현했어요.", "힘들었던 아침의 마음이 생생하게 느껴졌어요.", "‘빨간 복숭아처럼 빨개진 볼’이라는 비유가 예뻤어요.", "경험을 재미있게 표현한 것 같아요.", "힘들었던 아침의 기분이 잘 전해졌어요.", "월요일이 힘든 건 나도 정말 공감이 되었어요.", "배드민턴 채가 날아온 장면이 눈앞에 그려졌어요.", "‘방긋방긋’이라는 말투와 표현이 좋아요.", "‘모기향처럼’이라는 비유가 기억에 남아요.", "경험이 생생하고 비유적 표현이 좋아요.", "‘내 머리가 마치 모기향처럼 빙글빙글 어지러워’로 아픈 경험을 잘 표현했어요.", "비유적 표현이 좋았어요.", "유쾌하고 생생해서 좋았어요.", "‘모기향처럼 어질’이라는 표현이 재미있었어요.", "시가 재밌고 유쾌한 분위기였는데, 큰 목소리로 낭송한 게 아주 잘 어울렸어요.", "‘내 머리가 모기향처럼 데굴데굴 어지러워졌어’라는 비유가 멋져요."]}, {"name": "이제이", "response_count": 20, "domain_avgs": [2.25, 2.5, 2.45, 2.35], "overall_avg": 2.39, "score_12": 9.55, "awards": [{"category": "최고의 시인상", "votes": 6, "summary": "이별과 그리움의 감정을 '별'과 '얼음 같던 마음이 사르르' 같은 아름다운 비유와 배경 음악으로 깊이 전해 큰 울림을 줌."}, {"category": "작품상", "votes": 2, "summary": "동화 같은 감성과 깊은 감정선을 실감 나게 녹여내어 작품의 몰입감을 높임."}, {"category": "표현상", "votes": 1, "summary": "'별은 나를 향해 따뜻하게 웃고 있었다' 같은 따뜻하고 섬세한 비유가 돋보임."}, {"category": "태도상", "votes": 3, "summary": "차분하고 천천히 읽어 듣기 좋았으며, 시와 어울리는 배경 음악으로 발표의 몰입도를 높임."}], "total_votes": 12, "anon_comments": ["분위기가 글과 잘 어울렸어요.", "따뜻한 마음이 잘 전해졌어요.", "‘그 별은 무엇일까요?’라는 질문이 여운이 남아요.", "소중한 존재를 떠올리게 하는 시였어요.", "‘얼음 같던 내 마음은 사르르’라는 표현이 아름다웠어요.", "슬프고 소중한 경험이 마음에 잘 전해졌어요.", "표현이 정말 예뻐요.", "‘별을 보며 내 마음도 그렇게 따뜻해질…’이라는 구절이 따뜻했어요.", "‘나의 꿈에 작은 구멍을 남겼다’라는 구절이 여운이 남아요.", "‘나의 꿈에 작은 파도를 남겼다’라는 구절이 여운이 남아요.", "자신의 경험을 생생하게 표현한 것 같아요.", "‘별은 나를 향해 따뜻하게 웃고 있었어’라는 구절이 따뜻했어요.", "나도 비슷한 경험이 있어서 마음이 더 깊이 닿았어요.", "‘사별몽’이라는 제목과 시가 깊은 인상을 남겼어요.", "가족을 향한 마음을 따뜻하게 잘 표현했어요.", "‘별은 나를 향해 따뜻하게 웃고 있었다’라는 구절이 따뜻했어요.", "‘얼음 같던 내 마음이 스르르’라는 표현이 정말 좋았어요.", "시와 어울리는 노래를 잘 선택한 것 같아요.", "‘별은 날 보고 따뜻하게 웃고 있었다’라는 구절이 따뜻했어요.", "비유적 표현이 좋았어요."]}, {"name": "이하윤", "response_count": 20, "domain_avgs": [2.55, 2.15, 2.1, 2.2], "overall_avg": 2.25, "score_12": 9.0, "awards": [{"category": "최고의 시인상", "votes": 3, "summary": "방아깨비와 자신의 경험을 재치 있고 인상적인 제목·내용으로 풀어내 깊은 여운과 즐거움을 줌."}, {"category": "작품상", "votes": 2, "summary": "당시 들었던 소리와 생각을 '띠디디·두두두' 같은 표현과 비유로 실감 나게 그려냄."}, {"category": "표현상", "votes": 1, "summary": "자신의 경험을 '방아깨비'에 빗대어 감정을 효과적으로 살림."}, {"category": "태도상", "votes": 1, "summary": "생생한 표현과 어울리는 목소리로 친구들의 높은 공감을 이끌어 냄."}], "total_votes": 7, "anon_comments": ["방아깨비와 연결한 구절이 기억에 남아요.", "‘방아깨비야 이제 너의 기분을 알겠더라’라는 표현이 좋았어요.", "‘방아깨비’라는 소재와 비유가 인상 깊었어요.", "재밌고 유쾌해서 좋았어요.", "‘반대로 꺾임’이라는 구절이 생생했어요.", "‘점점 내 다리는 방향을 틀더라’라는 표현이 생생했어요.", "경험이 실감 나게 잘 담겼어요.", "자신을 방아깨비에 비유한 게 좋아요.", "‘방아깨비 이제야 네 기분을 알겠다’라는 비유가 아주 좋았어요.", "재미있게 잘 썼어요.", "‘방아깨비야 이제야 너의 마음을 알겠더라’라는 표현이 좋았어요.", "‘방아깨비 이제 너 마음을 알겠다’라는 표현이 재밌었어요.", "방아깨비의 다리가 꺾인 순간의 놀란 감정이 생생하게 잘 느껴졌어요.", "방아깨비로 시를 쓴 것이 재미있었어요.", "아팠던 순간을 생생하게 잘 표현했어요.", "방아깨비 이야기가 실감 나고 기억에 남았어요.", "‘방아깨비야 이제 너의 기분을 알겠더라’라는 표현이 좋았어요.", "방아깨비로 비유를 잘한 것 같아요.", "방아깨비에 비유한 것이 좋았어요.", "재밌고 유쾌해서 좋았어요."]}, {"name": "이하준", "response_count": 20, "domain_avgs": [2.15, 2.0, 2.2, 2.1], "overall_avg": 2.11, "score_12": 8.45, "awards": [{"category": "최고의 시인상", "votes": 1, "summary": "학예회를 위해 친구들과 함께 열심히 연습했던 모습과 마음이 잘 느껴짐."}, {"category": "표현상", "votes": 3, "summary": "학예회를 준비하는 친구들을 '무대 위의 전사'로, 기쁨을 '행복이자 보상'으로 멋지게 비유함."}], "total_votes": 4, "anon_comments": ["학예회에 선 학생들을 ‘무대 위의 전사’라고 비유한 것이 좋았어요.", "기쁨이 긍정적인 에너지로 전해져서 좋았어요.", "발표할 때의 떨림과 행복이 함께 잘 느껴졌어요.", "무대 발표의 긴장감을 담아내고, 천천히 읽어 주어 이해하기 쉬웠어요.", "학예회를 준비하는 친구들을 ‘무대 위 전사’라고 표현한 게 좋았어요.", "‘아이들의 기쁨으로 생기는 감정이자 행복이자 보상이네요’라는 구절이 예뻤어요.", "‘무대라는 곳에 천사인가봐요’라는 표현이 좋아요.", "학예회와 관련된 경험을 바탕으로 잘 쓴 것 같아요.", "학예회 때 찾아오는 기쁨이 잘 느껴졌어요.", "학예회를 한 직후라 더욱 생생해서 좋았어요.", "‘눈이 보상’이라고 한 표현이 좋아요.", "무대 위의 모습을 표현한 구절이 인상 깊었어요.", "‘행복의 보상’이라는 표현이 좋았어요.", "‘무대 위의 전사’라는 표현이 멋지고 좋았어요.", "‘무대라는 곳에 천사인가봐요’라는 표현이 인상 깊었어요.", "‘행복의 보상이네요’라는 구절이 좋았어요.", "‘학예회 때 오는 기쁨 내려오는 눈일까요?’라는 구절이 인상 깊었어요.", "시에 기쁜 감정을 잘 표현했어요.", "학예회 경험을 시로 쓴 것이 인상 깊었어요.", "무대 위의 모습을 표현한 말이 잘 어울렸어요."]}, {"name": "정현준", "response_count": 20, "domain_avgs": [2.35, 2.0, 2.0, 2.05], "overall_avg": 2.1, "score_12": 8.4, "awards": [{"category": "표현상", "votes": 2, "summary": "비행기 타기 전의 긴장감을 '떨리는 마음이 신나는 마음을 잡아먹더라'로 생생하게 표현함."}], "total_votes": 2, "anon_comments": ["‘아쉬운 마음이 우리가 여기에 있다고 반긴다’는 구절이 멋졌어요.", "‘떨리는 마음이 신난 마음을 잡아먹더라’라는 표현이 인상 깊었어요.", "‘아쉬운 마음이 우리가 여기에 있기를 바란다’라는 구절이 멋졌어요.", "연마다 다른 이야기가 펼쳐져 인상 깊었고, 노을 진 하늘 구절에서 풍경이 자연스럽게 떠올랐어요.", "비유적 표현이 좋았어요.", "비행기를 탈 때의 마음을 잘 표현했어요.", "아쉬운 마음이 여운 있게 잘 남았어요.", "‘신나는 마음을 잡아먹더라’라는 표현이 멋졌어요.", "‘떨리는 마음이 신나는 마음을 잡아먹었다’는 표현이 좋아요.", "‘신나는 마음을 잡아먹더라’라는 표현이 정말 멋졌어요.", "‘여기에 있기를 바라더라’라는 구절이 인상 깊었어요.", "배경 노래와 잘 어울려요.", "여행 갈 때 떨리는 마음을 잘 표현해서 좋았어요.", "담긴 의미가 좋았던 것 같아요.", "비유적 표현을 잘한 것 같아요.", "비행기를 탄 마음이 잘 나타난 것 같아요.", "‘노을 진 하늘 엄청 멋지더라’라는 구절이 눈앞에 그려졌어요.", "여행이라는 주제와 음악이 잘 어울렸어요.", "‘신나는 마음을 잡아먹더라’라는 표현이 인상 깊었어요.", "비행기를 처음 탈 때의 긴장감을 잘 나타냈어요."]}, {"name": "조민성", "response_count": 20, "domain_avgs": [1.95, 2.15, 1.95, 2.0], "overall_avg": 2.01, "score_12": 8.05, "awards": [{"category": "태도상", "votes": 1, "summary": "슬픈 감정을 담아 시의 분위기를 잘 전달하며 낭송함."}], "total_votes": 1, "anon_comments": ["‘빠르게 들어오네’라는 표현이 인상 깊었어요.", "‘민들레보다 빠르게 날아간 너’라는 비유가 아름다웠어요.", "‘내 마음에 빠르게 들어온 별’이라는 표현이 아름다웠어요.", "‘민들레보다 빠르게 날아간 너’라는 비유가 멋졌어요.", "‘민들레보다 빠르게 날아간 너’라는 구절에서 소중한 사람을 향한 마음이 느껴졌어요.", "신비로운 느낌이 있어서 한 번 더 천천히 읽어 보고 싶은 시였어요!", "‘민들레보다 빠르게 날아간 너’라는 비유가 인상 깊었어요.", "‘지켜지지 않을 약속을 하면서’라는 구절에서 슬프고 서운한 감정이 잘 느껴졌어요.", "‘빠르게 날아간 너’라는 표현이 좋아요.", "음악과 시의 말이 잘 어우러졌어요.", "‘민들레보다 빠르게 날아간 너’라는 비유가 아름다웠어요.", "헤어진 마음을 민들레씨에 잘 빗댄 것 같아요.", "민들레 홀씨에 비유한 게 인상 깊고 재미있었어요.", "‘민들레보다 빠르게 날아갔네’라는 구절이 기억에 남아요.", "‘지키지도 못할 약속을 하면서’라는 구절이 여운이 남아요.", "배경 음악에 잘 어울리게 낭송했어요.", "다음에 조금 더 길고 자세히 들려주면 더 멋질 것 같아요!", "감각적 표현을 잘 적은 것 같아요.", "비유적 표현이 좋았어요.", "슬픈 감정이 진하게 잘 전해졌어요."]}, {"name": "조은호", "response_count": 20, "domain_avgs": [2.11, 1.5, 1.7, 1.95], "overall_avg": 1.81, "score_12": 7.26, "awards": [{"category": "최고의 시인상", "votes": 1, "summary": "자신의 경험이 잘 드러나고 적절한 비유를 사용해 시의 완성도를 높임."}], "total_votes": 1, "anon_comments": ["4년 동안 친구와 친해지는 장면을 표현한 게 좋았어요.", "‘이사를 갔다 다시 돌아올까?’라는 구절이 여운이 남았어요.", "시간이 지날수록 친해지는 마음이 따뜻해서 좋았어요.", "낭송과 분위기가 아주 좋았어요.", "‘4년 동안 내 폰과 같이 준 친구’라는 표현이 인상 깊었어요.", "시간이 지날수록 달라지는 모습을 표현한 게 좋았어요.", "‘1년 동안 어색했다’라는 솔직한 구절이 기억에 남아요.", "‘1년은~ 2년은~’ 하고 흐르는 시간을 표현한 게 좋아요.", "음악이랑 시의 내용이 잘 어울렸어요.", "‘내 폰과 같았던 내 친구’가 인상 깊었어요. 조금만 천천히 읽어 주면 시의 마음이 더 잘 전해질 것 같아요.", "4번째 구절이 기억에 오래 남았어요.", "‘이사로 떠났더라도 다시 돌아올까?’라는 구절이 여운이 남아요.", "‘내 폰과 같아진 친구’라는 표현이 인상 깊었어요.", "친구가 이사를 가서 쓸쓸하고 그리운 마음이 잘 느껴져 좋았어요.", "마지막에 담긴 슬픈 감정을 잘 표현한 것 같아요.", "‘이사를 갔다 다시 돌아올까?’라는 구절이 여운이 남았어요.", "여운이 오래 남았어요.", "‘내 폰과 갈라진 친구’라는 구절이 인상 깊었어요.", "‘다시 돌아올까?’라는 구절이 마음에 와닿았어요.", "‘내 폰과 같아진 내 친구’라는 구절이 기억에 남아요."]}, {"name": "최윤비", "response_count": 20, "domain_avgs": [2.1, 1.8, 1.65, 2.25], "overall_avg": 1.95, "score_12": 7.8, "awards": [{"category": "작품상", "votes": 1, "summary": "마치 그 현장에 함께 있는 것처럼 생생한 장면을 그려냄."}], "total_votes": 1, "anon_comments": ["‘셋이서 배를 잡고 깔깔 웃었다’처럼 친구들과의 즐거운 경험을 실감 나게 표현했어요.", "배경 음악이 글과 잘 어울려서 좋았어요.", "‘깔깔’이라는 말 덕분에 마음이 더 잘 닿았어요.", "한 명 앞에만 귤껍질이 쌓여 있다는 장면이 정말 웃겼어요.", "유쾌하고 생생한 장면이 웃음이 났어요.", "‘웃긴 날’처럼 즐거운 분위기가 잘 전해졌어요.", "재미있는 표현을 잘 담은 것 같아요.", "제목과 맞는 ‘깔깔 웃었네’가 잘 연결되어 있어요.", "‘산더미처럼 쌓여 있는 귤’이라는 비유가 재밌어요.", "‘한 명 앞에 가득한 귤껍질’이라는 장면이 재밌었어요.", "‘한 명 옆에 쌓이는 귤’이라는 장면이 재밌었어요.", "‘한 명 앞에 쌓여 있는 귤껍질’이라는 장면이 재밌었어요.", "귤 하나로 이렇게 유쾌한 시를 쓴 게 재밌었어요.", "배경 음악에 잘 어울리게 낭송했어요.", "‘셋이서 배를 잡고 깔깔 웃었네’가 즐거웠어요.", "경험을 재미있게 잘 담은 것 같아요.", "‘셋이서 배를 잡고 깔깔 웃었네’라는 구절이 즐거웠어요.", "‘없어지는 알맹이’라는 표현이 재밌었어요.", "시의 유쾌하고 재밌는 분위기와 어울리게 낭송한 것이 좋았고, 의성어도 풍부해서 시의 느낌이 잘 살아났어요.", "배경 음악이 잘 어울려서 좋아요."]}, {"name": "최은유", "response_count": 20, "domain_avgs": [2.3, 1.95, 1.6, 2.05], "overall_avg": 1.97, "score_12": 7.9, "awards": [], "total_votes": 0, "anon_comments": ["표현을 아주 잘했어요.", "‘다음에는 떡볶이나 먹자’라는 구절이 정겹고 재밌어요.", "경험이 실감 나게 잘 담겼어요.", "‘순삭 짜파게티’라는 표현이 생생하고 재밌었어요.", "재미있는 표현을 잘 살린 것 같아요.", "귤을 많이 먹고 난 뒤의 마음이 생생하게 전해졌어요.", "‘다음에는 떡볶이나 먹자’라는 구절이 정겹고 재밌었어요.", "구체적인 경험과 감정이 생생하게 담겨 있어서 좋았어요.", "시의 말들이 재미있었어요.", "‘나 딱 한 개만 더 먹으면 안 돼?’라는 대사가 생생했어요.", "‘귤 한 개만 더 먹으면 안 돼?’라는 구절이 실감 났어요.", "‘친구 옆에 쌓이는 귤’이 재밌고, 신나게 읽어 주어 즐거웠어요.", "친구들과 비슷한 소재지만 나만의 이야기로 잘 풀어냈어요!", "이야기가 풍성하고 배경 음악도 좋았어요.", "귤 장면을 재밌게 꾸며 준 게 좋았어요.", "비유적 표현이 재미있었어요.", "‘나 귤 하나만 먹으면 안 될까?’라는 대사가 생생했어요.", "경험이 아주 생생하게 나타났어요.", "‘요상하고 오득오득한 귤귀신’이라는 표현이 생생했어요.", "‘귤귀신’이라는 표현이 귀엽고 재밌었어요."]}, {"name": "한서영", "response_count": 20, "domain_avgs": [2.65, 2.3, 2.15, 2.55], "overall_avg": 2.41, "score_12": 9.65, "awards": [{"category": "작품상", "votes": 5, "summary": "햄스터가 탈출한 일상의 생생한 장면을 의성어·의태어와 효과음으로 실감 나고 짜임새 있게 담아냄."}, {"category": "표현상", "votes": 2, "summary": "비유적 표현과 감각적 표현을 풍부하게 사용해 기억에 오래 남는 구절을 만듦."}, {"category": "태도상", "votes": 4, "summary": "장면에 딱 맞는 효과음과 궁금함이 느껴지는 생동감 있는 목소리, 바른 태도로 낭송함."}], "total_votes": 11, "anon_comments": ["‘어디야 어디야’라고 반복되는 표현이 인상 깊었어요.", "‘보물 본 듯 뛴 우리’라는 표현이 생생했어요.", "경험을 실감 나게 표현했어요.", "‘보물 보는 듯한 우리’처럼 소중한 순간을 잘 표현했어요.", "‘탈출한 햄스터’ 장면이 생생하게 떠올랐어요.", "효과음을 잘 넣은 것 같아요.", "햄스터를 볼 때의 마음을 잘 표현했어요.", "‘보물을 본 듯 뛴 우리’라는 표현이 생생했어요.", "시와 어우러지는 효과음이 정말 좋았어요.", "‘보물 본 듯 뛴 우리’라는 표현이 생생했어요.", "배경 음악이 시와 잘 맞았어요.", "의성어도 풍부하고 경험도 자세하게 표현되어 있어서 좋았어요.", "‘보물 본 듯한 우리’라는 표현이 좋았어요.", "‘어디야 어디야’라고 반복되는 표현이 인상 깊었어요.", "‘보물 본 듯 뛴 우리’라는 표현이 생생했어요.", "반복되는 표현이 좋았어요.", "글을 읽을 때 나오는 효과음이 좋았어요.", "‘어디야? 어디야?’라는 표현이 좋았어요.", "효과음을 아주 잘 넣은 것 같아요.", "햄스터가 탈출한 상황이 정말 생생하게 그려졌어요."]}, {"name": "허이수", "response_count": 20, "domain_avgs": [2.65, 2.6, 2.3, 2.3], "overall_avg": 2.46, "score_12": 9.85, "awards": [{"category": "최고의 시인상", "votes": 3, "summary": "우리 반 친구들의 개성과 장점을 형형색색의 '크레파스'로 따뜻하게 빗대어 감동과 공감을 줌."}, {"category": "표현상", "votes": 3, "summary": "서로 다른 매력과 특징을 지닌 반 친구들을 '크레파스'의 다양한 색깔로 재치 있게 비유함."}, {"category": "태도상", "votes": 2, "summary": "밝고 신나는 시 분위기에 맞는 음악과 또렷한 목소리, 바른 태도로 즐겁게 낭송함."}], "total_votes": 8, "anon_comments": ["특징이 있는 친구들을 색으로 표현한 게 멋졌어요.", "크레파스 색에 잘 비유한 것 같아요.", "색깔로 비유를 잘한 것 같아요.", "색깔에 비유한 게 재미있어요.", "‘우리 반은 꼭 크레파스 같다’는 표현이 인상 깊었어요.", "우리 반을 알록달록하게 표현한 게 좋아요.", "‘크레파스’ 비유가 기억에 오래 남아요.", "‘있는 모습 그대로 장점을 쓰는 우리 반’이라는 표현이 좋았어요.", "우리 반을 색깔 도구로 표현한 게 인상 깊었어요.", "색깔로 비유한 것이 좋았어요.", "‘크레파스’라고 표현한 게 좋아요.", "각자의 개성을 가진 친구들을 알록달록한 ‘크레파스’로 표현한 게 특히 좋았어요.", "당당하게 자기의 색을 표현한 구절이 좋았어요.", "‘우리 반은 꼭 크레파스 같아’라는 비유가 따뜻했어요.", "‘우리 반은 꼭 크레파스 같다’라는 비유가 아주 좋았어요.", "친구들을 색깔로 표현한 ‘운동을 좋아하는 파란색 친구’가 멋졌어요.", "각각의 색깔로 비유한 게 좋았어요.", "친구들을 형형색색의 ‘크레파스’로 표현한 게 좋았어요.", "경험을 실감 나게 잘 적은 것 같아요.", "‘우리 반은 꼭 크레파스인 것 같다’는 비유가 멋졌어요."]}]}</script>
+<script>
+(function() {
+  const DATA = JSON.parse(document.getElementById('app-data').textContent);
+  const students = DATA.students;
+  const domains = DATA.domain_names;
+
+  let currentIdx = null;
+  let showNums = true;
+  const FONT_MODES = [
+    { cls: '', label: '🔤 글자: 기본 (16px)' },
+    { cls: 'font-lg', label: '🔤 글자: 크게 (18px)' },
+    { cls: 'font-xl', label: '🔤 글자: 아주 크게 (21px)' },
+  ];
+  let fontModeIdx = 0;
+  const TEACHER_PW = '2852';
+  let teacherUnlocked = false;
+  let sortKey = 'overall_avg';
+  let sortDir = -1; // -1 desc, 1 asc
+  let searchQuery = '';
+
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabTableBtn = document.getElementById('tab-table-btn');
+  const lockScreen = document.getElementById('table-lock-screen');
+  const tableContent = document.getElementById('table-content');
+  const lockForm = document.getElementById('lock-form');
+  const lockInput = document.getElementById('lock-input');
+  const lockError = document.getElementById('lock-error');
+  const btnRelock = document.getElementById('btn-relock');
+  const views = {
+    cards: document.getElementById('view-cards'),
+    table: document.getElementById('view-table'),
+  };
+  const selectEl = document.getElementById('student-select');
+  const chipBar = document.getElementById('chip-bar');
+  const cardStage = document.getElementById('card-stage');
+  const printAllContainer = document.getElementById('print-all-container');
+  const btnToggleNums = document.getElementById('btn-toggle-nums');
+  const btnFontSize = document.getElementById('btn-font-size');
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+  const btnPrintOne = document.getElementById('btn-print-one');
+  const btnHome = document.getElementById('btn-home');
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderStarBar(avg) {
+    const pct = Math.max(0, Math.min(100, (avg / 3.0) * 100));
+    return `
+      <div class="score-stars" aria-label="별점 3점 만점 중 ${avg.toFixed(2)}점">
+        <span>★★★</span>
+        <span class="score-stars-fill" style="width:${pct.toFixed(1)}%">★★★</span>
+      </div>
+    `;
+  }
+
+  function buildCardHtml(st) {
+    const scoreBoxes = domains.map((dn, i) => `
+      <div class="score-box">
+        <div class="score-domain">${escapeHtml(dn)}</div>
+        ${renderStarBar(st.domain_avgs[i])}
+        <div class="score-num">${st.domain_avgs[i].toFixed(2)} / 3.00</div>
+      </div>
+    `).join('');
+
+    const awardsHtml = st.awards && st.awards.length > 0 ? `
+      <div class="awards-panel">
+        <div class="awards-title">🏅 친구들이 보내준 시상 추천</div>
+        <div class="award-list">
+          ${st.awards.map(a => `
+            <div class="award-item">
+              <span class="award-badge">${escapeHtml(a.category)} · ${a.votes}표</span>
+              <span>${escapeHtml(a.summary)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    ` : '';
+
+    const commentsHtml = st.anon_comments.map((c, idx) => `
+      <div class="comment-bubble">
+        <span class="comment-idx">${idx + 1}</span>
+        <span>${escapeHtml(c)}</span>
+      </div>
+    `).join('');
+
+    const fontCls = FONT_MODES[fontModeIdx].cls;
+    return `
+      <article class="feedback-card animate-in ${showNums ? '' : 'hide-nums'} ${fontCls}">
+        <div class="card-header">
+          <div>
+            <div class="card-kicker">6-2 국어 · 반딧불반 시 낭송회 감상 피드백</div>
+            <h2 class="card-title"><span class="poet-name">${escapeHtml(st.name)}</span> 시인님께</h2>
+          </div>
+          <div class="card-date">
+            <div>${escapeHtml(DATA.meta.date)}</div>
+            <div>친구 ${st.response_count}명의 따뜻한 마음</div>
+          </div>
+        </div>
+
+        <div class="scores-panel">
+          <div class="section-label">
+            <span>✨ 친구들이 느낀 나의 시 별점 평균</span>
+            <span class="overall-pill">종합 평균 ${st.overall_avg.toFixed(2)} / 3.00</span>
+          </div>
+          <div class="score-grid">
+            ${scoreBoxes}
+          </div>
+        </div>
+
+        ${awardsHtml}
+
+        <div class="comments-panel">
+          <div class="section-label">
+            <span>💌 친구들이 보내준 한 줄 감상 (익명 ${st.anon_comments.length}개)</span>
+          </div>
+          <div class="comments-grid">
+            ${commentsHtml}
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <span>※ 친구들의 이름은 비밀이며, 마음을 담은 감상만 따뜻하게 모아 전달합니다.</span>
+          <span>반딧불반 시 낭송회</span>
+        </div>
+      </article>
+    `;
+  }
+
+  function buildPickerHtml() {
+    const btns = students.map((st, idx) =>
+      `<button class="picker-btn" data-idx="${idx}">${escapeHtml(st.name)}</button>`
+    ).join('');
+    return `
+      <section class="picker-card" aria-label="이름 선택">
+        <h2 class="picker-title">✨ 나의 시 낭송회 피드백 보기</h2>
+        <p class="picker-sub">아래에서 자신의 이름을 선택하면 친구들이 보내준 별점과 따뜻한 한 줄 감상이 펼쳐져요!</p>
+        <div class="picker-grid">${btns}</div>
+      </section>
+    `;
+  }
+
+  function initSelectors() {
+    selectEl.innerHTML =
+      `<option value="">-- 이름을 선택하세요 --</option>` +
+      students.map((st, idx) =>
+        `<option value="${idx}">${idx + 1}. ${escapeHtml(st.name)}</option>`
+      ).join('');
+
+    chipBar.innerHTML = students.map((st, idx) =>
+      `<button class="student-chip" data-idx="${idx}">${escapeHtml(st.name)}</button>`
+    ).join('');
+
+    selectEl.addEventListener('change', (e) => {
+      currentIdx = e.target.value === '' ? null : Number(e.target.value);
+      renderCurrentCard();
+    });
+
+    chipBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.student-chip');
+      if (!btn) return;
+      currentIdx = Number(btn.dataset.idx);
+      renderCurrentCard();
+    });
+
+    cardStage.addEventListener('click', (e) => {
+      const btn = e.target.closest('.picker-btn');
+      if (!btn) return;
+      currentIdx = Number(btn.dataset.idx);
+      renderCurrentCard();
+    });
+  }
+
+  function renderCurrentCard() {
+    const isSelected = currentIdx !== null && currentIdx >= 0 && currentIdx < students.length;
+    selectEl.value = isSelected ? String(currentIdx) : '';
+    btnPrev.disabled = !isSelected;
+    btnNext.disabled = !isSelected;
+    btnPrintOne.disabled = !isSelected;
+    btnHome.disabled = !isSelected;
+    chipBar.querySelectorAll('.student-chip').forEach((ch, idx) => {
+      ch.classList.toggle('active', isSelected && idx === currentIdx);
+    });
+    if (!isSelected) {
+      cardStage.innerHTML = buildPickerHtml();
+      return;
+    }
+    cardStage.innerHTML = buildCardHtml(students[currentIdx]);
+  }
+
+  function switchTab(name) {
+    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    Object.entries(views).forEach(([k, el]) => el.classList.toggle('active', k === name));
+    if (name === 'table' && !teacherUnlocked) {
+      lockError.textContent = '';
+      setTimeout(() => lockInput.focus(), 50);
+    }
+  }
+
+  function updateTeacherLockUI() {
+    if (teacherUnlocked) {
+      lockScreen.style.display = 'none';
+      tableContent.style.display = 'block';
+      tabTableBtn.textContent = '🔓 교사용 별점 평균표';
+      renderSummaryStrip();
+      renderTable();
+    } else {
+      lockScreen.style.display = 'block';
+      tableContent.style.display = 'none';
+      tabTableBtn.textContent = '🔒 교사용 별점 평균표';
+      document.getElementById('summary-strip').innerHTML = '';
+      document.getElementById('avg-tbody').innerHTML = '';
+      lockInput.value = '';
+      lockError.textContent = '';
+    }
+  }
+
+  function renderSummaryStrip() {
+    const n = students.length;
+    const avgOf = (fn) => (students.reduce((s, x) => s + fn(x), 0) / n).toFixed(2);
+    const classOverall = avgOf(x => x.overall_avg);
+    const dAvgs = [0, 1, 2, 3].map(i => avgOf(x => x.domain_avgs[i]));
+    document.getElementById('summary-strip').innerHTML = `
+      <div class="kpi-card">
+        <div class="kpi-label">반 전체 평균 별점</div>
+        <div class="kpi-value">${classOverall} / 3.00</div>
+        <div class="kpi-sub">총 ${DATA.meta.total_evaluations}건 상호 평가</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">최고의 시인상 1위</div>
+        <div class="kpi-value">이제이 (6표)</div>
+        <div class="kpi-sub">2위 허이수·이하윤 (각 3표)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">작품상 · 태도상 1위</div>
+        <div class="kpi-value">한서영</div>
+        <div class="kpi-sub">작품상 5표 · 태도상 4표</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">표현상 공동 1위</div>
+        <div class="kpi-value">이하준 · 허이수</div>
+        <div class="kpi-sub">각 3표 · 영역평균 ${dAvgs[1]}</div>
+      </div>
+    `;
+  }
+
+  function getSortVal(st, key) {
+    if (key === 'name') return st.name;
+    if (key === 'd0') return st.domain_avgs[0];
+    if (key === 'd1') return st.domain_avgs[1];
+    if (key === 'd2') return st.domain_avgs[2];
+    if (key === 'd3') return st.domain_avgs[3];
+    return st[key];
+  }
+
+  function renderTable() {
+    const q = searchQuery.trim();
+    const list = students
+      .map((st, idx) => ({ st, idx }))
+      .filter(({ st }) => !q || st.name.includes(q))
+      .sort((a, b) => {
+        const va = getSortVal(a.st, sortKey);
+        const vb = getSortVal(b.st, sortKey);
+        if (typeof va === 'string') return va.localeCompare(vb, 'ko') * sortDir;
+        if (va !== vb) return (va - vb) * sortDir;
+        return a.st.name.localeCompare(b.st.name, 'ko');
+      });
+
+    document.querySelectorAll('#avg-table thead th').forEach(th => {
+      const arrow = th.querySelector('.sort-arrow');
+      if (th.dataset.sort === sortKey) {
+        arrow.textContent = sortDir === 1 ? '▲' : '▼';
+      } else {
+        arrow.textContent = '';
+      }
+    });
+
+    const tbody = document.getElementById('avg-tbody');
+    tbody.innerHTML = list.map(({ st, idx }) => {
+      const badges = st.awards && st.awards.length
+        ? st.awards.map(a => `<span class="mini-badge">${escapeHtml(a.category)}(${a.votes})</span>`).join('')
+        : '<span style="color:#9AA5A0;">-</span>';
+      return `
+        <tr data-idx="${idx}" title="${escapeHtml(st.name)} 피드백 카드 열기">
+          <td class="name-cell">${escapeHtml(st.name)}</td>
+          <td>${st.response_count}명</td>
+          <td>${st.domain_avgs[0].toFixed(2)}</td>
+          <td>${st.domain_avgs[1].toFixed(2)}</td>
+          <td>${st.domain_avgs[2].toFixed(2)}</td>
+          <td>${st.domain_avgs[3].toFixed(2)}</td>
+          <td class="overall-cell">${st.overall_avg.toFixed(2)}</td>
+          <td>${st.score_12.toFixed(2)}</td>
+          <td class="awards-cell">${badges}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function exportCsv() {
+    const headers = ['이름', '응답수', '생생한 경험', '반짝이는 표현', '마음의 울림', '낭송과 분위기', '종합 평균(3.0)', '12점 환산', '시상 추천 득표'];
+    const lines = [headers.join(',')];
+    students.forEach(st => {
+      const aw = st.awards.map(a => `${a.category}(${a.votes})`).join(' / ');
+      lines.push([
+        st.name,
+        st.response_count,
+        st.domain_avgs[0].toFixed(2),
+        st.domain_avgs[1].toFixed(2),
+        st.domain_avgs[2].toFixed(2),
+        st.domain_avgs[3].toFixed(2),
+        st.overall_avg.toFixed(2),
+        st.score_12.toFixed(2),
+        `"${aw}"`
+      ].join(','));
+    });
+    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '반딧불반_시낭송회_별점평균표.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function printAllCards() {
+    printAllContainer.innerHTML = students.map(st =>
+      `<div class="print-page">${buildCardHtml(st)}</div>`
+    ).join('');
+    document.body.classList.add('print-all-mode');
+    window.print();
+    setTimeout(() => {
+      document.body.classList.remove('print-all-mode');
+      printAllContainer.innerHTML = '';
+    }, 300);
+  }
+
+  window.addEventListener('afterprint', () => {
+    document.body.classList.remove('print-all-mode');
+    printAllContainer.innerHTML = '';
+  });
+
+  // Event bindings
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  btnHome.addEventListener('click', () => {
+    currentIdx = null;
+    renderCurrentCard();
+  });
+
+  btnPrev.addEventListener('click', () => {
+    if (currentIdx === null) return;
+    currentIdx = (currentIdx - 1 + students.length) % students.length;
+    renderCurrentCard();
+  });
+
+  btnNext.addEventListener('click', () => {
+    if (currentIdx === null) return;
+    currentIdx = (currentIdx + 1) % students.length;
+    renderCurrentCard();
+  });
+
+  btnFontSize.addEventListener('click', () => {
+    fontModeIdx = (fontModeIdx + 1) % FONT_MODES.length;
+    btnFontSize.textContent = FONT_MODES[fontModeIdx].label;
+    renderCurrentCard();
+  });
+
+  btnToggleNums.addEventListener('click', () => {
+    showNums = !showNums;
+    btnToggleNums.textContent = showNums ? '⭐ 별점 숫자 숨기기' : '⭐ 별점 숫자 보이기';
+    renderCurrentCard();
+  });
+
+  btnPrintOne.addEventListener('click', () => {
+    if (currentIdx === null) return;
+    document.body.classList.remove('print-all-mode');
+    window.print();
+  });
+
+  document.getElementById('btn-print-all').addEventListener('click', printAllCards);
+
+  document.getElementById('search-input').addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    renderTable();
+  });
+
+  document.getElementById('avg-table').querySelector('thead').addEventListener('click', (e) => {
+    const th = e.target.closest('th[data-sort]');
+    if (!th) return;
+    const key = th.dataset.sort;
+    if (sortKey === key) {
+      sortDir *= -1;
+    } else {
+      sortKey = key;
+      sortDir = key === 'name' ? 1 : -1;
+    }
+    renderTable();
+  });
+
+  document.getElementById('avg-tbody').addEventListener('click', (e) => {
+    const tr = e.target.closest('tr[data-idx]');
+    if (!tr) return;
+    currentIdx = Number(tr.dataset.idx);
+    renderCurrentCard();
+    switchTab('cards');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
+
+  document.addEventListener('keydown', (e) => {
+    if (!views.cards.classList.contains('active')) return;
+    if (currentIdx === null) return;
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (e.key === 'ArrowLeft') {
+      currentIdx = (currentIdx - 1 + students.length) % students.length;
+      renderCurrentCard();
+    } else if (e.key === 'ArrowRight') {
+      currentIdx = (currentIdx + 1) % students.length;
+      renderCurrentCard();
+    }
+  });
+
+  // Lock / Unlock handlers
+  lockForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (lockInput.value.trim() === TEACHER_PW) {
+      teacherUnlocked = true;
+      updateTeacherLockUI();
+    } else {
+      lockError.textContent = '비밀번호가 일치하지 않습니다. 다시 입력해 주세요.';
+      lockInput.value = '';
+      lockInput.focus();
+    }
+  });
+
+  btnRelock.addEventListener('click', () => {
+    teacherUnlocked = false;
+    updateTeacherLockUI();
+    lockInput.focus();
+  });
+
+  // Init
+  initSelectors();
+  renderCurrentCard();
+  updateTeacherLockUI();
+})();
+</script>
+</body>
+</html>
