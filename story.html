@@ -1,0 +1,3241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전래동화 바꾸어 쓰기 마법 책 - 초등 6학년 국어</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Sunlit Illustrated Korean Storybook Palette */
+      --bg-canvas: #f7f0e2;
+      --bg-glow: #fdf9f0;
+      --ink: #3c2818;
+      --ink-mid: #5a3e28;
+      --ink-soft: #755840;
+      --outline: #4f3522;
+
+      /* Book & Paper */
+      --cover-outer: #5a3928;
+      --cover-inner: #754c36;
+      --cover-edge: #3b2317;
+      --brass: #deb052;
+      --brass-dark: #a67b24;
+      --page-left: #fbf6ea;
+      --page-right: #f7efdf;
+      --card-paper: #f3e6cc;
+      --card-paper-hi: #fffaf0;
+
+      /* Wheel & Accents */
+      --gold-light: #ecc462;
+      --gold-mid: #d69f3b;
+      --coral: #e06b5a;
+      --coral-deep: #c95140;
+      --jade: #489b6e;
+      --jade-deep: #357d56;
+      --celadon: #2e7d6f;
+      --celadon-soft: #e0f1ed;
+      --vermilion: #c24938;
+      --vermilion-soft: #fae6e2;
+      --pointer-red: #df4a3e;
+
+      /* Typography */
+      --font-display: 'Jua', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      --font-serif: 'Gowun Batang', 'Batang', serif;
+      --font-sans: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, var(--bg-glow) 0%, var(--bg-canvas) 62%, #eee3cd 100%);
+      padding: 18px 18px 28px;
+      line-height: 1.45;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--coral);
+      outline-offset: 2px;
+    }
+
+    /* Corner botanical decorations */
+    .corner-deco {
+      position: fixed;
+      top: 0;
+      width: clamp(110px, 14vw, 185px);
+      height: auto;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.92;
+    }
+
+    .corner-deco.left {
+      left: 0;
+    }
+
+    .corner-deco.right {
+      right: 0;
+      transform: scaleX(-1);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1540px;
+      min-height: calc(100dvh - 36px);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Touch-friendly defaults for smart pads */
+    button, .wheel-card, .folktale-select {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ===== Floating Top-Right Utility Icons ===== */
+    .utility-corner {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 20;
+    }
+
+    .icon-circle-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--card-paper-hi);
+      border: 2px solid var(--outline);
+      box-shadow: 0 3px 0 var(--outline);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .icon-circle-btn:hover {
+      background: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 var(--outline);
+    }
+
+    .icon-circle-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--outline);
+    }
+
+    .icon-circle-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ===== Header ===== */
+    .app-header {
+      text-align: center;
+      margin-bottom: 14px;
+      padding: 0 112px;
+    }
+
+    .app-header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 3.6vw, 3.05rem);
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .title-ornament {
+      width: 32px;
+      height: 32px;
+      color: var(--coral);
+      flex-shrink: 0;
+    }
+
+    /* ===== Centered Control Strip ===== */
+    .control-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      background: #eadbc0;
+      border: 2px solid var(--outline);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 0 3px 0 var(--outline);
+      gap: 2px;
+    }
+
+    .mode-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      font-size: clamp(0.94rem, 1.1vw, 1.06rem);
+      font-weight: 700;
+      color: var(--ink-mid);
+      padding: 8px 18px;
+      border-radius: 999px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .mode-tab svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mode-tab.active {
+      background: var(--gold-light);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1.5px var(--outline);
+    }
+
+    .pill-stat,
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      font-size: clamp(0.94rem, 1.1vw, 1.06rem);
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--outline);
+      background: var(--card-paper-hi);
+      color: var(--ink);
+      box-shadow: 0 3px 0 var(--outline);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .pill-stat svg,
+    .pill-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .pill-stat {
+      background: #fff3da;
+      color: #6b4308;
+    }
+
+    .pill-stat.used {
+      background: #e9e0cf;
+      color: var(--ink-soft);
+      opacity: 0.85;
+    }
+
+    .pill-btn:hover {
+      background: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 var(--outline);
+    }
+
+    .pill-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--outline);
+    }
+
+    .pill-btn.timer-pill {
+      background: var(--celadon-soft);
+      color: #1f5c52;
+    }
+
+    .pill-btn.gold-pill {
+      background: var(--gold-light);
+      color: var(--ink);
+    }
+
+    .pill-btn.jade-pill {
+      background: var(--jade);
+      color: #fff;
+    }
+
+    .pill-btn.jade-pill:hover {
+      background: var(--jade-deep);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ===== Compact Single-Row Folktale Bar ===== */
+    .folktale-bar-wrap {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto 18px;
+    }
+
+    .folktale-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
+      background: var(--card-paper-hi);
+      border: 2px solid var(--outline);
+      border-radius: 999px;
+      padding: 8px 16px 8px 22px;
+      box-shadow: 0 3px 0 rgba(79, 53, 34, 0.22);
+    }
+
+    .folktale-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-display);
+      font-size: clamp(1.06rem, 1.3vw, 1.2rem);
+      color: var(--vermilion);
+      white-space: nowrap;
+    }
+
+    .folktale-label svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .folktale-select {
+      min-width: 220px;
+      min-height: 44px;
+      padding: 8px 34px 8px 16px;
+      font-size: clamp(0.95rem, 1.15vw, 1.06rem);
+      font-weight: 700;
+      color: var(--ink);
+      background-color: var(--card-paper);
+      border: 1.8px solid var(--outline);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .custom-folktale-input {
+      display: none;
+      width: 230px;
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: #fff;
+      border: 1.8px solid var(--outline);
+      border-radius: 999px;
+    }
+
+    .custom-folktale-input.show {
+      display: inline-block;
+    }
+
+    .summary-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      font-size: clamp(0.92rem, 1.08vw, 1.02rem);
+      font-weight: 700;
+      color: var(--ink);
+      background: #efe1c4;
+      border: 1.8px solid var(--outline);
+      padding: 8px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.14s ease;
+    }
+
+    .summary-toggle-btn:hover {
+      background: var(--gold-light);
+    }
+
+    .summary-toggle-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .folktale-summary-box {
+      display: none;
+      margin-top: 10px;
+      padding: 13px 18px;
+      background: var(--card-paper-hi);
+      border: 2px solid var(--outline);
+      border-left: 6px solid var(--vermilion);
+      border-radius: var(--radius-md);
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: var(--ink);
+      box-shadow: 0 4px 12px rgba(79, 53, 34, 0.12);
+    }
+
+    .folktale-summary-box.show {
+      display: block;
+    }
+
+    .folktale-summary-box strong {
+      font-family: var(--font-sans);
+      color: var(--vermilion);
+    }
+
+    /* ===== Main Workspace Layout ===== */
+    .main-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .main-layout.group-mode {
+      grid-template-columns: minmax(0, 1fr) 268px;
+    }
+
+    /* ===== Illustrated Hardcover Open Book ===== */
+    .book-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .book-cover {
+      width: 100%;
+      position: relative;
+      background: linear-gradient(180deg, var(--cover-inner) 0%, var(--cover-outer) 100%);
+      padding: 13px 15px 17px;
+      border-radius: 18px;
+      border: 2.5px solid var(--cover-edge);
+      box-shadow:
+        0 18px 34px rgba(59, 35, 23, 0.24),
+        0 6px 0 var(--cover-edge);
+    }
+
+    /* Brass corner clasps */
+    .book-clasp {
+      position: absolute;
+      bottom: -2px;
+      width: 34px;
+      height: 30px;
+      background: linear-gradient(135deg, #f3d27d 0%, var(--brass) 58%, var(--brass-dark) 100%);
+      border: 2.2px solid var(--cover-edge);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .book-clasp.left {
+      left: -2px;
+      border-radius: 0 10px 0 16px;
+    }
+
+    .book-clasp.right {
+      right: -2px;
+      border-radius: 10px 0 16px 0;
+    }
+
+    .open-book {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      background: var(--page-left);
+      border-radius: 10px;
+      border: 2px solid var(--cover-edge);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Realistic center book spine crease */
+    .open-book::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 36px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        90deg,
+        rgba(79, 53, 34, 0) 0%,
+        rgba(79, 53, 34, 0.1) 36%,
+        rgba(59, 35, 23, 0.22) 50%,
+        rgba(79, 53, 34, 0.1) 64%,
+        rgba(79, 53, 34, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .book-page {
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+      position: relative;
+    }
+
+    .book-page.left-page {
+      background: var(--page-left);
+      padding-right: 26px;
+    }
+
+    .book-page.right-page {
+      background: var(--page-right);
+      padding-left: 26px;
+    }
+
+    /* ===== Equal-Height Parchment Wheel Cards ===== */
+    .wheel-card {
+      background: var(--card-paper);
+      border: 2px solid var(--outline);
+      border-radius: 12px;
+      padding: 18px 14px 14px;
+      display: grid;
+      grid-template-rows: 76px 1fr 34px;
+      align-items: center;
+      justify-items: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      box-shadow: 0 3px 0 rgba(79, 53, 34, 0.14);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    /* Subtle folded top-right corner like a storybook card */
+    .wheel-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 18px;
+      height: 18px;
+      background: linear-gradient(225deg, var(--page-left) 50%, #e0cfa9 50%);
+      border-left: 1.5px solid rgba(79, 53, 34, 0.45);
+      border-bottom: 1.5px solid rgba(79, 53, 34, 0.45);
+      pointer-events: none;
+    }
+
+    .wheel-card.active-spin {
+      background: #fff7e4;
+      border-color: var(--pointer-red);
+      box-shadow: 0 0 0 3px rgba(223, 74, 62, 0.28), 0 6px 14px rgba(79, 53, 34, 0.18);
+      transform: translateY(-2px);
+      cursor: pointer;
+    }
+
+    .wheel-card.can-reroll {
+      cursor: pointer;
+    }
+
+    .wheel-card.can-reroll:hover {
+      background: #fff8e8;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 rgba(79, 53, 34, 0.18);
+    }
+
+    /* Row 1: Fixed-height card header (62px) */
+    .wheel-head {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-align: center;
+    }
+
+    .wheel-label {
+      font-family: var(--font-display);
+      font-size: clamp(1.28rem, 1.7vw, 1.62rem);
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+    }
+
+    /* Compact 현대 / 전통 toggle pill inside Row 1 of Wheel 2 */
+    .bg-toggle-pill {
+      display: inline-flex;
+      background: #e5d5b5;
+      border: 1.8px solid var(--outline);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 3px;
+    }
+
+    .bg-mode-btn {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 4px 13px;
+      border-radius: 999px;
+      color: var(--ink-mid);
+      line-height: 1.25;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .bg-mode-btn.active[data-bg-mode="modern"] {
+      background: var(--celadon);
+      color: #fff;
+    }
+
+    .bg-mode-btn.active[data-bg-mode="traditional"] {
+      background: var(--vermilion);
+      color: #fff;
+    }
+
+    /* Row 2: Handcrafted Golden Segmented Roulette Wheel */
+    .roulette-stage {
+      position: relative;
+      width: clamp(184px, 19vw, 268px);
+      height: clamp(184px, 19vw, 268px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .roulette-pointer {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 25px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .roulette-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid var(--outline);
+      background: repeating-conic-gradient(
+        from -15deg,
+        var(--outline) 0deg 1.4deg,
+        var(--gold-light) 1.4deg 29.3deg,
+        var(--outline) 29.3deg 30.7deg,
+        var(--gold-mid) 30.7deg 58.6deg,
+        var(--outline) 58.6deg 60deg
+      );
+      box-shadow:
+        inset 0 0 0 2px rgba(255, 250, 232, 0.35),
+        inset 0 0 12px rgba(59, 35, 23, 0.25),
+        0 5px 10px rgba(59, 35, 23, 0.16);
+    }
+
+    .wheel-card.spinning .roulette-ring {
+      animation: rouletteSpin 0.55s linear infinite;
+    }
+
+    .wheel-card.just-stopped .roulette-stage {
+      animation: stopPop 0.3s ease;
+    }
+
+    .roulette-center {
+      position: relative;
+      z-index: 2;
+      width: 79%;
+      height: 79%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 34%, #fffef9 0%, #fbf3e2 100%);
+      border: 3px solid var(--outline);
+      box-shadow: inset 0 2px 7px rgba(79, 53, 34, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 14px;
+      overflow: hidden;
+      transition: box-shadow 0.2s ease;
+    }
+
+    /* Subtle mode accent ring inside Wheel 2 only */
+    .wheel-card[data-slot="1"].bg-modern .roulette-center {
+      box-shadow: inset 0 0 0 3px rgba(46, 125, 111, 0.38), inset 0 2px 7px rgba(79, 53, 34, 0.1);
+    }
+
+    .wheel-card[data-slot="1"].bg-traditional .roulette-center {
+      box-shadow: inset 0 0 0 3px rgba(194, 73, 56, 0.38), inset 0 2px 7px rgba(79, 53, 34, 0.1);
+    }
+
+    .wheel-emoji {
+      font-size: clamp(1.95rem, 2.65vw, 2.6rem);
+      line-height: 1.06;
+      margin-bottom: 3px;
+      user-select: none;
+    }
+
+    .wheel-text {
+      font-family: var(--font-sans);
+      font-size: clamp(0.96rem, 1.24vw, 1.2rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.28;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      text-wrap: balance;
+      max-width: 96%;
+    }
+
+    .wheel-text.size-lg {
+      font-size: clamp(1.06rem, 1.38vw, 1.32rem);
+      line-height: 1.28;
+    }
+
+    .wheel-text.compact {
+      font-size: clamp(0.84rem, 1.04vw, 1rem);
+      line-height: 1.24;
+    }
+
+    .wheel-text .nowrap {
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    /* Row 3: Fixed-height quiet status area (30px) */
+    .wheel-hint {
+      min-height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .wheel-hint.empty {
+      visibility: hidden;
+    }
+
+    .wheel-hint.stop-now {
+      background: var(--pointer-red);
+      color: #fff;
+      border: 1.5px solid var(--outline);
+      animation: pulseBadge 1s ease-in-out infinite;
+    }
+
+    .wheel-hint.reroll-now {
+      background: var(--card-paper-hi);
+      color: var(--ink);
+      border: 1.5px solid var(--outline);
+    }
+
+    .wheel-hint.done-tag {
+      color: var(--jade-deep);
+    }
+
+    @keyframes rouletteSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes stopPop {
+      0% { transform: scale(0.94); }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* ===== Bottom Action Buttons ===== */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: clamp(1.32rem, 1.75vw, 1.56rem);
+      font-weight: 400;
+      padding: 14px 40px;
+      border-radius: 999px;
+      border: 2.5px solid var(--outline);
+      box-shadow: 0 4px 0 var(--outline);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.16s ease;
+      min-width: 245px;
+      min-height: 56px;
+    }
+
+    .primary-btn {
+      background: var(--coral);
+      color: #fff;
+    }
+
+    .primary-btn:hover {
+      background: var(--coral-deep);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 var(--outline);
+    }
+
+    .primary-btn.stopping {
+      background: var(--gold-light);
+      color: var(--ink);
+    }
+
+    .primary-btn.stopping:hover {
+      background: #e2b548;
+    }
+
+    .secondary-btn {
+      background: var(--jade);
+      color: #fff;
+    }
+
+    .secondary-btn:hover {
+      background: var(--jade-deep);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 var(--outline);
+    }
+
+    .primary-btn:active,
+    .secondary-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--outline);
+    }
+
+    /* ===== Group Sidebar ===== */
+    .group-sidebar {
+      display: none;
+      background: var(--card-paper-hi);
+      border: 2.5px solid var(--outline);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: 0 5px 0 rgba(79, 53, 34, 0.22);
+      position: sticky;
+      top: 16px;
+    }
+
+    .main-layout.group-mode .group-sidebar {
+      display: block;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid rgba(79, 53, 34, 0.2);
+    }
+
+    .sidebar-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.16rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .clear-groups-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--vermilion);
+      background: var(--vermilion-soft);
+      border: 1.5px solid rgba(194, 73, 56, 0.4);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .group-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 11px;
+      max-height: 310px;
+      overflow-y: auto;
+    }
+
+    .group-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      background: #fff;
+      border: 1.8px solid #d5bfa0;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .group-item:hover {
+      border-color: var(--outline);
+    }
+
+    .group-item.selected {
+      border-color: var(--outline);
+      background: #fff2d1;
+      box-shadow: 0 2px 0 var(--outline);
+    }
+
+    .group-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .group-status {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ede3cf;
+      color: var(--ink-soft);
+    }
+
+    .group-status.done {
+      background: var(--jade);
+      color: #fff;
+    }
+
+    .group-del-btn {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .group-del-btn:hover {
+      color: var(--vermilion);
+      background: var(--vermilion-soft);
+    }
+
+    .add-group-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .add-group-input {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 10px;
+      border: 1.8px solid #cbb184;
+      border-radius: var(--radius-sm);
+      background: #fff;
+      font-size: 0.86rem;
+    }
+
+    .add-group-btn {
+      background: var(--outline);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    /* ===== Footer ===== */
+    .app-footer {
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 0.8rem;
+      margin-top: 16px;
+    }
+
+    /* ===== Toast ===== */
+    .toast-container {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--ink);
+      color: #fffaf0;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 2px solid var(--gold-light);
+      box-shadow: 0 8px 18px rgba(59, 35, 23, 0.28);
+      animation: toastIn 0.2s ease;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Modals ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 35, 23, 0.56);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 660px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--page-left);
+      border: 3px solid var(--outline);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: 0 18px 46px rgba(59, 35, 23, 0.36);
+      color: var(--ink);
+    }
+
+    .modal-box.wide {
+      max-width: 1000px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(79, 53, 34, 0.18);
+    }
+
+    .modal-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #eadbc0;
+      border: 1.8px solid var(--outline);
+      font-size: 1rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--vermilion-soft);
+      color: var(--vermilion);
+    }
+
+    .mission-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.8px solid var(--outline);
+      background: var(--gold-light);
+      color: var(--ink);
+    }
+
+    .meta-pill.bg-modern {
+      background: var(--celadon);
+      color: #fff;
+    }
+
+    .meta-pill.bg-traditional {
+      background: var(--vermilion);
+      color: #fff;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+
+    .mission-item {
+      background: var(--card-paper-hi);
+      border: 2px solid var(--outline);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .mission-item-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+
+    .mission-item-text {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .writer-tip {
+      background: #fff3da;
+      border: 1.8px solid #cfa048;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      color: #5d3e08;
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .action-btn {
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--outline);
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 2px 0 var(--outline);
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .action-btn:hover {
+      background: #f5ebd6;
+      transform: translateY(-1px);
+    }
+
+    .action-btn.primary {
+      background: var(--coral);
+      color: #fff;
+    }
+
+    .action-btn.primary:hover {
+      background: var(--coral-deep);
+    }
+
+    .action-btn.indigo {
+      background: var(--celadon);
+      color: #fff;
+    }
+
+    .action-btn.indigo:hover {
+      background: #236358;
+    }
+
+    /* Group Results Screen */
+    .group-screen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 13px;
+      margin-bottom: 16px;
+    }
+
+    .group-screen-card {
+      background: var(--card-paper-hi);
+      border: 2px solid var(--outline);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .group-screen-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.16rem;
+      font-weight: 400;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px dashed #cbb38b;
+      padding-bottom: 6px;
+    }
+
+    .group-screen-empty {
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 22px 8px;
+    }
+
+    .group-screen-row {
+      font-size: 0.86rem;
+      line-height: 1.42;
+    }
+
+    .group-screen-row span {
+      font-weight: 700;
+      color: var(--vermilion);
+    }
+
+    /* Timer Modal */
+    .timer-display {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 8vw, 4.6rem);
+      text-align: center;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+      margin: 6px 0 12px;
+    }
+
+    .timer-display.done {
+      color: var(--pointer-red);
+      animation: pulseBadge 0.8s ease-in-out infinite;
+    }
+
+    .timer-progress-wrap {
+      width: 100%;
+      height: 14px;
+      background: #e5d5b5;
+      border: 1.5px solid var(--outline);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .timer-progress-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--jade), var(--gold-light));
+      transition: width 0.3s linear;
+    }
+
+    .timer-presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .timer-custom-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .timer-custom-input {
+      width: 78px;
+      text-align: center;
+      padding: 7px 10px;
+      border: 1.8px solid var(--outline);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-weight: 700;
+      background: #fff;
+    }
+
+    /* Editor Modal */
+    .editor-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .editor-tab {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #eadbc0;
+      color: var(--ink-mid);
+      border: 1.8px solid transparent;
+    }
+
+    .editor-tab.active {
+      background: var(--celadon);
+      color: #fff;
+      border-color: var(--outline);
+    }
+
+    .editor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 12px;
+    }
+
+    .editor-item-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .editor-item-input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1.8px solid #cbb184;
+      border-radius: var(--radius-sm);
+      background: #fff;
+      font-size: 0.92rem;
+    }
+
+    .editor-del-btn {
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--vermilion-soft);
+      color: var(--vermilion);
+      border: 1.5px solid rgba(194, 73, 56, 0.35);
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .editor-add-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    /* Print Area (Hidden on Screen) */
+    #printArea {
+      display: none;
+    }
+
+    /* ===== Responsive (Smart Pad & Mobile) ===== */
+    @media (max-width: 1180px) {
+      .book-page {
+        padding: 14px;
+        gap: 11px;
+      }
+
+      .book-page.left-page {
+        padding-right: 20px;
+      }
+
+      .book-page.right-page {
+        padding-left: 20px;
+      }
+
+      .roulette-stage {
+        width: clamp(174px, 18.5vw, 224px);
+        height: clamp(174px, 18.5vw, 224px);
+      }
+
+      .main-layout.group-mode {
+        grid-template-columns: 1fr;
+      }
+
+      .group-sidebar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 899px) {
+      .open-book {
+        grid-template-columns: 1fr;
+      }
+
+      .open-book::after {
+        display: none;
+      }
+
+      .book-page.left-page {
+        padding: 16px;
+        border-bottom: 2px dashed rgba(79, 53, 34, 0.25);
+      }
+
+      .book-page.right-page {
+        padding: 16px;
+      }
+
+      .roulette-stage {
+        width: clamp(190px, 32vw, 240px);
+        height: clamp(190px, 32vw, 240px);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .app-header {
+        padding: 38px 12px 0;
+      }
+
+      .folktale-bar {
+        border-radius: var(--radius-md);
+      }
+
+      .mission-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      body {
+        padding: 12px 10px 24px;
+      }
+
+      .book-page {
+        grid-template-columns: 1fr;
+      }
+
+      .primary-btn,
+      .secondary-btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wheel-card.spinning .roulette-ring,
+      .wheel-card.just-stopped .roulette-stage,
+      .wheel-hint.stop-now,
+      .timer-display.done {
+        animation: none !important;
+      }
+
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ===== A4 Print Styles ===== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 15mm;
+      }
+
+      body {
+        background: #fff !important;
+        color: #111 !important;
+        padding: 0 !important;
+      }
+
+      .app-shell,
+      .modal-backdrop,
+      .toast-container,
+      .corner-deco,
+      .utility-corner {
+        display: none !important;
+      }
+
+      #printArea {
+        display: block !important;
+        font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+        color: #111;
+      }
+
+      .worksheet-page {
+        page-break-after: always;
+      }
+
+      .worksheet-page:last-child {
+        page-break-after: auto;
+      }
+
+      .ws-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 2.5px solid #222;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+
+      .ws-title {
+        font-size: 20pt;
+        font-weight: 900;
+      }
+
+      .ws-info {
+        font-size: 10.5pt;
+        font-weight: 700;
+      }
+
+      .ws-mission-box {
+        border: 1.5px solid #333;
+        border-radius: 6px;
+        padding: 9px 12px;
+        margin-bottom: 12px;
+        background: #f7f7f7;
+      }
+
+      .ws-mission-box h4 {
+        font-size: 10.5pt;
+        margin-bottom: 6px;
+      }
+
+      .ws-mission-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px 14px;
+        font-size: 9.5pt;
+        line-height: 1.4;
+      }
+
+      .ws-section {
+        margin-bottom: 11px;
+      }
+
+      .ws-section-title {
+        font-size: 11pt;
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+
+      .ws-section-note {
+        font-size: 8.8pt;
+        color: #444;
+        margin-bottom: 4px;
+        line-height: 1.35;
+      }
+
+      .ws-line-box {
+        border: 1px solid #555;
+        border-radius: 4px;
+        padding: 8px 10px;
+        font-size: 10pt;
+        min-height: 30px;
+      }
+
+      .ws-writing-lines {
+        border: 1px solid #555;
+        border-radius: 4px;
+        padding: 6px 10px;
+      }
+
+      .ws-writing-line {
+        height: 29px;
+        border-bottom: 1px solid #bbb;
+      }
+
+      .ws-writing-line:last-child {
+        border-bottom: none;
+      }
+
+      .ws-title-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11pt;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+
+      .ws-title-blank {
+        flex: 1;
+        border-bottom: 1.5px solid #333;
+        height: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Delicate Corner Botanical Decorations -->
+  <svg class="corner-deco left" viewBox="0 0 180 150" aria-hidden="true">
+    <path d="M-8 6 C28 18, 60 36, 108 26 C126 22, 142 12, 156 2" fill="none" stroke="#6c5137" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M20 22 C18 46, 26 70, 14 96" fill="none" stroke="#6c5137" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M46 28 C58 40, 74 46, 92 42" fill="none" stroke="#6c5137" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="64" cy="24" rx="11" ry="5" transform="rotate(-22 64 24)" fill="#8ab37a" stroke="#4f3522" stroke-width="1.3"/>
+    <ellipse cx="100" cy="30" rx="10" ry="4.5" transform="rotate(14 100 30)" fill="#8ab37a" stroke="#4f3522" stroke-width="1.3"/>
+    <ellipse cx="26" cy="58" rx="9" ry="4.2" transform="rotate(42 26 58)" fill="#98be86" stroke="#4f3522" stroke-width="1.3"/>
+    <!-- Plum blossom 1 -->
+    <g transform="translate(88, 16)">
+      <circle cx="0" cy="-7" r="5" fill="#f2a29d" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="6.7" cy="-2.2" r="5" fill="#f2a29d" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="4.1" cy="5.7" r="5" fill="#f2a29d" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="-4.1" cy="5.7" r="5" fill="#f2a29d" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="-6.7" cy="-2.2" r="5" fill="#f2a29d" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="3.4" fill="#f4d06f" stroke="#4f3522" stroke-width="1"/>
+    </g>
+    <!-- Plum blossom 2 -->
+    <g transform="translate(18, 74) scale(0.88)">
+      <circle cx="0" cy="-7" r="5" fill="#f6c788" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="6.7" cy="-2.2" r="5" fill="#f6c788" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="4.1" cy="5.7" r="5" fill="#f6c788" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="-4.1" cy="5.7" r="5" fill="#f6c788" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="-6.7" cy="-2.2" r="5" fill="#f6c788" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="3.2" fill="#e06b5a" stroke="#4f3522" stroke-width="1"/>
+    </g>
+    <!-- Blossom 3 -->
+    <g transform="translate(46, 18) scale(0.75)">
+      <circle cx="0" cy="-7" r="5" fill="#c7b5e3" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="6.7" cy="-2.2" r="5" fill="#c7b5e3" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="4.1" cy="5.7" r="5" fill="#c7b5e3" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="-4.1" cy="5.7" r="5" fill="#c7b5e3" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="-6.7" cy="-2.2" r="5" fill="#c7b5e3" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="3.2" fill="#f4d06f" stroke="#4f3522" stroke-width="1"/>
+    </g>
+  </svg>
+  <svg class="corner-deco right" viewBox="0 0 180 150" aria-hidden="true">
+    <path d="M-8 6 C28 18, 60 36, 108 26 C126 22, 142 12, 156 2" fill="none" stroke="#6c5137" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M20 22 C18 46, 26 70, 14 96" fill="none" stroke="#6c5137" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="64" cy="24" rx="11" ry="5" transform="rotate(-22 64 24)" fill="#8ab37a" stroke="#4f3522" stroke-width="1.3"/>
+    <ellipse cx="26" cy="58" rx="9" ry="4.2" transform="rotate(42 26 58)" fill="#98be86" stroke="#4f3522" stroke-width="1.3"/>
+    <g transform="translate(88, 16)">
+      <circle cx="0" cy="-7" r="5" fill="#f2a29d" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="6.7" cy="-2.2" r="5" fill="#f2a29d" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="4.1" cy="5.7" r="5" fill="#f2a29d" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="-4.1" cy="5.7" r="5" fill="#f2a29d" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="-6.7" cy="-2.2" r="5" fill="#f2a29d" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="3.4" fill="#f4d06f" stroke="#4f3522" stroke-width="1"/>
+    </g>
+    <g transform="translate(18, 74) scale(0.88)">
+      <circle cx="0" cy="-7" r="5" fill="#f6c788" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="6.7" cy="-2.2" r="5" fill="#f6c788" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="4.1" cy="5.7" r="5" fill="#f6c788" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="-4.1" cy="5.7" r="5" fill="#f6c788" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="-6.7" cy="-2.2" r="5" fill="#f6c788" stroke="#4f3522" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="3.2" fill="#e06b5a" stroke="#4f3522" stroke-width="1"/>
+    </g>
+  </svg>
+
+  <!-- Floating Top-Right Controls -->
+  <div class="utility-corner" aria-label="보조 도구">
+    <button id="soundToggleBtn" class="icon-circle-btn" title="효과음 켜기/끄기" aria-label="효과음 켜기/끄기">
+      <svg id="soundIconOn" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      <svg id="soundIconOff" class="hidden" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+    </button>
+    <button id="openEditorBtn" class="icon-circle-btn" title="글감 설정 (선생님용)" aria-label="글감 설정">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </div>
+
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <h1>
+        <svg class="title-ornament" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+        전래동화 바꾸어 쓰기 마법 책
+        <svg class="title-ornament" viewBox="0 0 24 24" fill="none" stroke="#5a3e28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+      </h1>
+    </header>
+
+    <!-- Centered Control Strip -->
+    <nav class="control-strip" aria-label="수업 도구">
+      <div class="mode-tabs" role="tablist" aria-label="수업 모드 선택">
+        <button id="modeSingleBtn" class="mode-tab active" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          개별 모드
+        </button>
+        <button id="modeGroupBtn" class="mode-tab" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          모둠 모드
+        </button>
+      </div>
+
+      <div id="chanceBadge" class="pill-stat">글감 바꾸기 찬스: 1/1 남음</div>
+
+      <button id="openTimerBtn" class="pill-btn timer-pill">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><line x1="9" y1="2" x2="15" y2="2"/></svg>
+        글쓰기 타이머
+      </button>
+
+      <button id="openMissionBtn" class="pill-btn gold-pill hidden">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+        오늘의 미션 카드
+      </button>
+
+      <button id="openGroupScreenBtn" class="pill-btn jade-pill hidden">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        모둠 결과 스크린
+      </button>
+    </nav>
+
+    <!-- Compact Single-Row Folktale Selector -->
+    <section class="folktale-bar-wrap" aria-label="원작 전래동화 선택">
+      <div class="folktale-bar">
+        <label class="folktale-label" for="folktaleSelect">
+          <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          원작 전래동화
+        </label>
+        <select id="folktaleSelect" class="folktale-select"></select>
+        <input id="customFolktaleInput" class="custom-folktale-input" type="text" placeholder="동화 제목을 입력하세요" maxlength="40" aria-label="직접 입력할 전래동화 제목" />
+        <button id="summaryToggleBtn" class="summary-toggle-btn" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span id="summaryToggleLabel">원작 줄거리 보기</span>
+        </button>
+      </div>
+      <div id="folktaleSummaryBox" class="folktale-summary-box" aria-live="polite"></div>
+    </section>
+
+    <!-- Main Layout -->
+    <main id="mainLayout" class="main-layout">
+      <div class="book-wrapper">
+        <div class="book-cover">
+          <div class="book-clasp left" aria-hidden="true"></div>
+          <div class="book-clasp right" aria-hidden="true"></div>
+
+          <div class="open-book">
+            <!-- Left Page -->
+            <div class="book-page left-page">
+              <!-- Wheel 0: 인물 비틀기 -->
+              <article class="wheel-card" data-slot="0" id="wheelCard0">
+                <div class="wheel-head">
+                  <div class="wheel-label">인물 비틀기</div>
+                </div>
+                <div class="roulette-stage">
+                  <svg class="roulette-pointer" viewBox="0 0 26 22" aria-hidden="true">
+                    <polygon points="13,20 2,2 24,2" fill="#df4a3e" stroke="#4f3522" stroke-width="2.6" stroke-linejoin="round"/>
+                  </svg>
+                  <div class="roulette-ring" id="wheelRing0"></div>
+                  <div class="roulette-center">
+                    <div class="wheel-emoji" id="wheelEmoji0"></div>
+                    <div class="wheel-text" id="wheelValue0"></div>
+                  </div>
+                </div>
+                <div class="wheel-hint empty" id="wheelHint0">&nbsp;</div>
+              </article>
+
+              <!-- Wheel 1: 바뀐 배경 (현대 / 전통 토글) -->
+              <article class="wheel-card bg-modern" data-slot="1" id="wheelCard1">
+                <div class="wheel-head">
+                  <div class="wheel-label">바뀐 배경</div>
+                  <div class="bg-toggle-pill" role="group" aria-label="배경 종류 선택">
+                    <button type="button" class="bg-mode-btn active" data-bg-mode="modern" id="bgModeModernBtn">현대</button>
+                    <button type="button" class="bg-mode-btn" data-bg-mode="traditional" id="bgModeTraditionalBtn">전통</button>
+                  </div>
+                </div>
+                <div class="roulette-stage">
+                  <svg class="roulette-pointer" viewBox="0 0 26 22" aria-hidden="true">
+                    <polygon points="13,20 2,2 24,2" fill="#df4a3e" stroke="#4f3522" stroke-width="2.6" stroke-linejoin="round"/>
+                  </svg>
+                  <div class="roulette-ring" id="wheelRing1"></div>
+                  <div class="roulette-center">
+                    <div class="wheel-emoji" id="wheelEmoji1"></div>
+                    <div class="wheel-text" id="wheelValue1"></div>
+                  </div>
+                </div>
+                <div class="wheel-hint empty" id="wheelHint1">&nbsp;</div>
+              </article>
+            </div>
+
+            <!-- Right Page -->
+            <div class="book-page right-page">
+              <!-- Wheel 2: 돌발 사건 -->
+              <article class="wheel-card" data-slot="2" id="wheelCard2">
+                <div class="wheel-head">
+                  <div class="wheel-label">돌발 사건</div>
+                </div>
+                <div class="roulette-stage">
+                  <svg class="roulette-pointer" viewBox="0 0 26 22" aria-hidden="true">
+                    <polygon points="13,20 2,2 24,2" fill="#df4a3e" stroke="#4f3522" stroke-width="2.6" stroke-linejoin="round"/>
+                  </svg>
+                  <div class="roulette-ring" id="wheelRing2"></div>
+                  <div class="roulette-center">
+                    <div class="wheel-emoji" id="wheelEmoji2"></div>
+                    <div class="wheel-text" id="wheelValue2"></div>
+                  </div>
+                </div>
+                <div class="wheel-hint empty" id="wheelHint2">&nbsp;</div>
+              </article>
+
+              <!-- Wheel 3: 히든 조건 -->
+              <article class="wheel-card" data-slot="3" id="wheelCard3">
+                <div class="wheel-head">
+                  <div class="wheel-label">히든 조건</div>
+                </div>
+                <div class="roulette-stage">
+                  <svg class="roulette-pointer" viewBox="0 0 26 22" aria-hidden="true">
+                    <polygon points="13,20 2,2 24,2" fill="#df4a3e" stroke="#4f3522" stroke-width="2.6" stroke-linejoin="round"/>
+                  </svg>
+                  <div class="roulette-ring" id="wheelRing3"></div>
+                  <div class="roulette-center">
+                    <div class="wheel-emoji" id="wheelEmoji3"></div>
+                    <div class="wheel-text" id="wheelValue3"></div>
+                  </div>
+                </div>
+                <div class="wheel-hint empty" id="wheelHint3">&nbsp;</div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="action-bar">
+          <button id="spinMainBtn" class="primary-btn">이야기 조합하기</button>
+          <button id="resetBtn" class="secondary-btn">아이디어 새로고침</button>
+        </div>
+      </div>
+
+      <!-- Group Sidebar -->
+      <aside class="group-sidebar" aria-label="모둠 목록">
+        <div class="sidebar-header">
+          <h2>모둠 목록</h2>
+          <button id="clearGroupsBtn" class="clear-groups-btn">기록 비우기</button>
+        </div>
+        <div id="groupList" class="group-list"></div>
+        <div class="add-group-row">
+          <input id="newGroupInput" class="add-group-input" type="text" placeholder="새 모둠 이름 (예: 5모둠)" maxlength="20" />
+          <button id="addGroupBtn" class="add-group-btn">+ 추가</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      초등 6학년 국어 전래동화 바꾸어 쓰기 · 스페이스바로 원판을 차례대로 멈출 수 있어요
+    </footer>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Mission Card Modal -->
+  <div id="missionModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="missionModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="missionModalTitle">오늘의 전래동화 바꾸어 쓰기 미션 카드</h2>
+        <button class="modal-close" data-close="missionModal" aria-label="닫기">✕</button>
+      </div>
+      <div id="missionMeta" class="mission-meta"></div>
+      <div id="missionGrid" class="mission-grid"></div>
+      <div class="writer-tip">
+        <strong>작가 팁과 주의사항</strong><br />
+        혼자만 키득대며 재밌고, 독자들은 불쾌한 이야기는 안 돼요! 어떤 교훈이나 뭉클한 감동, 다른 등장인물의 입장을 전하고 싶은지 먼저 떠올려 보세요.
+      </div>
+      <div class="modal-actions">
+        <button id="printMissionBtn" class="action-btn indigo">활동지 인쇄하기</button>
+        <button id="copyMissionBtn" class="action-btn">미션 텍스트 복사</button>
+        <button class="action-btn primary" data-close="missionModal">닫고 원판 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Group Results Screen Modal -->
+  <div id="groupScreenModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="groupScreenTitle">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h2 id="groupScreenTitle">우리 반 모둠별 전래동화 미션 스크린</h2>
+        <button class="modal-close" data-close="groupScreenModal" aria-label="닫기">✕</button>
+      </div>
+      <div id="groupScreenGrid" class="group-screen-grid"></div>
+      <div class="modal-actions">
+        <button id="printGroupWorksheetsBtn" class="action-btn indigo">모둠별 활동지 인쇄</button>
+        <button id="copyAllGroupsBtn" class="action-btn">전체 모둠 결과 복사</button>
+        <button class="action-btn primary" data-close="groupScreenModal">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timer Modal -->
+  <div id="timerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="timerModalTitle">
+    <div class="modal-box" style="max-width:450px;">
+      <div class="modal-header">
+        <h2 id="timerModalTitle">이야기 글쓰기 타이머</h2>
+        <button class="modal-close" data-close="timerModal" aria-label="닫기">✕</button>
+      </div>
+      <div id="timerDisplay" class="timer-display">10:00</div>
+      <div class="timer-progress-wrap">
+        <div id="timerProgressBar" class="timer-progress-bar"></div>
+      </div>
+      <div class="timer-presets">
+        <button class="action-btn" data-preset="5">5분</button>
+        <button class="action-btn" data-preset="10">10분</button>
+        <button class="action-btn" data-preset="15">15분</button>
+        <button class="action-btn" data-preset="20">20분</button>
+      </div>
+      <div class="timer-custom-row">
+        <label for="timerCustomInput" style="font-weight:700; font-size:0.9rem;">직접 설정(분):</label>
+        <input id="timerCustomInput" class="timer-custom-input" type="number" min="1" max="120" value="10" />
+        <button id="timerApplyBtn" class="action-btn">적용</button>
+      </div>
+      <div class="modal-actions" style="justify-content:center;">
+        <button id="timerStartPauseBtn" class="action-btn primary">시작하기</button>
+        <button id="timerResetBtn" class="action-btn">초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Password Modal -->
+  <div id="passwordModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="passwordModalTitle">
+    <div class="modal-box" style="max-width:390px;">
+      <div class="modal-header">
+        <h2 id="passwordModalTitle">선생님 비밀번호 확인</h2>
+        <button class="modal-close" data-close="passwordModal" aria-label="닫기">✕</button>
+      </div>
+      <p style="font-size:0.92rem; color:var(--ink-soft); margin-bottom:12px;">
+        글감 설정을 열려면 비밀번호를 입력하세요.
+      </p>
+      <input
+        id="passwordInput"
+        class="editor-item-input"
+        type="password"
+        inputmode="numeric"
+        maxlength="10"
+        placeholder="비밀번호 입력"
+        autocomplete="off"
+        style="width:100%; font-size:1.08rem; letter-spacing:0.18em; text-align:center; padding:10px 12px;"
+      />
+      <p id="passwordError" style="min-height:20px; font-size:0.86rem; font-weight:700; color:var(--vermilion); margin:8px 0 12px; text-align:center;"></p>
+      <div class="modal-actions" style="justify-content:center;">
+        <button id="passwordSubmitBtn" class="action-btn primary">확인</button>
+        <button class="action-btn" data-close="passwordModal">취소</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Prompt Editor Modal -->
+  <div id="editorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle">
+    <div class="modal-box wide" style="max-width:760px;">
+      <div class="modal-header">
+        <h2 id="editorModalTitle">선생님용 글감 설정</h2>
+        <button class="modal-close" data-close="editorModal" aria-label="닫기">✕</button>
+      </div>
+      <div id="editorTabs" class="editor-tabs"></div>
+      <div id="editorList" class="editor-list"></div>
+      <div class="editor-add-row">
+        <input id="editorAddInput" class="editor-item-input" type="text" placeholder="새 글감을 입력하세요 (예: 🐸 개구쟁이 청개구리 등장)" maxlength="80" />
+        <button id="editorAddBtn" class="action-btn indigo">+ 추가</button>
+      </div>
+      <div class="modal-actions" style="justify-content:space-between;">
+        <button id="editorRestoreBtn" class="action-btn">기본값 복원</button>
+        <button class="action-btn primary" data-close="editorModal">저장 후 닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- A4 Print Area -->
+  <div id="printArea"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'folktale_magic_book_prompts_v1';
+      const TEACHER_PASSWORD = '2852';
+
+      const FOLKTALE_SUMMARIES = {
+        '흥부와 놀부': '옛날 어느 마을에 마음씨 착한 흥부와 욕심 많은 놀부 형제가 살았다. 부자였던 놀부는 부모님의 재산을 모두 차지하고 동생 흥부를 매몰차게 내쫓았다. 가난하지만 착하게 살던 흥부는 어느 날 다리가 부러진 제비의 다리를 정성껏 치료해 주었다. 이듬해 제비가 물어다 준 박씨를 심었더니, 커다란 박 속에서 금은보화가 쏟아져 나와 흥부는 큰 부자가 되었다. 이 소식을 들은 놀부는 일부러 제비 다리를 부러뜨리고 박씨를 얻어 심었다. 하지만 놀부의 박에서는 도깨비와 오물만 쏟아져 나와 쫄딱 망했고, 결국 흥부의 도움으로 개과천선했다.',
+        '콩쥐 팥쥐': '마음씨 고운 콩쥐는 새어머니와 팥쥐에게 매일 고된 집안일을 강요받으며 구박을 받았다. 잔칫날에도 산더미 같은 일을 떠안았지만, 두꺼비와 소와 선녀의 도움으로 일을 무사히 끝낼 수 있었다. 선녀가 준 아름다운 옷과 꽃신을 신고 잔치에 가던 콩쥐는 냇가에 신발 한 짝을 떨어뜨렸다. 마침 그곳을 지나던 원님이 꽃신을 주웠고, 신발의 주인을 찾다가 콩쥐를 만나 결혼하게 되었다. 이를 질투한 팥쥐가 콩쥐를 연못에 빠뜨려 죽이고 자신이 콩쥐 행세를 했다. 하지만 콩쥐는 환생하여 원님에게 진실을 알렸고, 팥쥐와 새어머니는 벌을 받았다.',
+        '해와 달이 된 오누이': '깊은 산속에 홀로 남은 오누이를 위해 어머니는 떡을 팔러 고개를 넘고 있었다. 고개에서 무서운 호랑이를 만난 어머니는 떡을 주며 버텼지만 결국 호랑이에게 잡아먹히고 말았다. 어머니의 옷을 입고 오누이의 집으로 찾아간 호랑이는 아이들마저 잡아먹으려 했다. 위험을 깨달은 오누이는 우물가 큰 나무 위로 도망쳤지만, 호랑이는 도끼로 나무를 찍으며 쫓아왔다. 다급해진 오누이는 하늘에 튼튼한 동아줄을 내려달라고 기도했고, 무사히 하늘로 올라갔다. 호랑이도 따라 기도했지만 썩은 동아줄이 내려와 수수밭에 떨어졌고, 오누이는 각각 해와 달이 되었다.',
+        '금도끼 은도끼': '정직하고 부지런한 나무꾼이 산에서 나무를 하다가 실수로 도끼를 연못에 빠뜨렸다. 나무꾼이 엉엉 울고 있자 연못에서 산신령이 나타나 금도끼를 보여주며 네 것이냐고 물었다. 나무꾼이 아니라고 하자, 산신령은 다시 은도끼를 보여주었지만 나무꾼은 또 아니라고 대답했다. 마지막으로 낡은 쇠도끼를 보여주자 나무꾼은 그제야 자신의 것이라며 환하게 웃었다. 산신령은 나무꾼의 정직함에 감동하여 금도끼와 은도끼, 쇠도끼를 모두 선물로 주었다. 이 소문을 들은 욕심쟁이가 일부러 도끼를 빠뜨리고 금도끼가 자기 것이라 거짓말을 하다가 결국 자기 도끼마저 잃게 되었다.',
+        '선녀와 나무꾼': '착한 나무꾼은 사냥꾼에게 쫓기던 사슴을 숨겨주고 목숨을 구해 주었다. 은혜를 갚으려는 사슴은 하늘에서 내려와 목욕하는 선녀들의 날개옷을 숨기라는 비밀을 알려주었다. 나무꾼은 사슴의 말대로 날개옷을 숨겨 한 선녀를 아내로 맞이하고 아이 셋을 낳았다. 하지만 아이 셋을 낳기 전까지는 옷을 주지 말라던 금기를 어기고 나무꾼은 아내에게 날개옷을 보여주고 말았다. 옷을 입은 선녀는 두 아이를 양팔에 안고 하늘로 날아가 버렸다. 홀로 남은 나무꾼은 두레박을 타고 하늘로 올라가 가족을 만났지만, 어머니가 그리워 내려왔다가 영영 하늘로 돌아가지 못하게 되었다.',
+        '은혜 갚은 까치': '한양으로 과거를 보러 가던 선비가 구렁이에게 잡아먹힐 위기에 처한 새끼 까치들을 활을 쏴 구해 주었다. 날이 저물어 선비는 산속 빈집에서 묵게 되었는데, 밤중에 숨이 막혀 눈을 떠보니 거대한 구렁이가 몸을 감고 있었다. 그 구렁이는 낮에 선비가 죽인 구렁이의 아내였고, 남편의 원수를 갚겠다며 선비를 죽이려 했다. 구렁이는 날이 밝기 전에 산속 폐사의 종소리가 세 번 울리면 살려주겠다는 불가능한 제안을 했다. 죽음을 기다리던 선비의 귓가에 기적처럼 종소리가 세 번 울려 퍼졌고 구렁이는 물러갔다. 날이 밝아 절에 가보니, 선비가 구해준 까치들의 부모가 은혜를 갚기 위해 머리로 종을 치고 피투성이가 되어 죽어 있었다.',
+        '별주부전 (토끼의 간)': '남해 바다의 용왕이 큰 병에 걸렸는데, 육지에 사는 토끼의 간을 먹어야만 낫는다는 처방을 받았다. 충성스러운 자라가 육지로 나와 감언이설로 토끼를 속여 바닷속 용궁으로 데리고 갔다. 용궁에 도착해서야 자신이 죽게 생겼다는 사실을 깨달은 토끼는 기지를 발휘했다. 토끼는 자신의 간을 육지의 바위 틈에 숨겨두고 왔다고 능청스럽게 거짓말을 했다. 용왕과 자라는 그 말을 철썩같이 믿고 토끼를 다시 육지로 돌려보내 주었다. 땅에 닿자마자 토끼는 바보 같은 자라를 비웃으며 숲속으로 쏜살같이 도망쳤다.',
+        '호랑이와 곶감': '추운 겨울밤, 배가 고픈 호랑이 한 마리가 먹잇감을 찾으러 마을로 내려와 어느 집 외양간에 숨었다. 방 안에서는 어머니가 우는 아이를 달래려 호랑이가 왔다고 겁을 주었지만 아이는 울음을 그치지 않았다. 그런데 어머니가 곶감을 주겠다고 하자 아이가 뚝 울음을 그치는 것을 호랑이가 엿들었다. 호랑이는 곶감이라는 것이 자신보다 훨씬 무섭고 힘이 센 괴물이라고 착각하며 벌벌 떨었다. 때마침 소도둑이 소를 훔치려 외양간에 들어왔다가 어둠 속에서 호랑이의 등에 올라탔다. 호랑이는 등에 탄 소도둑이 무시무시한 곶감인 줄 알고 혼비백산하여 밤새도록 산속을 내달렸다.',
+        '청개구리 이야기': '옛날에 엄마의 말을 지독하게 듣지 않고 매사 반대로만 행동하는 말썽꾸러기 청개구리가 살았다. 엄마가 산으로 가라고 하면 들로 가고, 들로 가라고 하면 산으로 가며 매번 속을 썩였다. 결국 엄마 청개구리는 병이 깊어 죽게 되었고, 아들이 또 반대로 할 것을 예상해 냇가에 묻어달라고 유언을 남겼다. 엄마가 돌아가시자 청개구리는 그제야 자신의 불효를 깊이 뉘우치고 슬퍼했다. 이번만큼은 엄마의 마지막 말씀을 지켜야겠다고 다짐한 청개구리는 진짜로 냇가에 무덤을 만들었다. 그래서 청개구리는 비만 오면 냇가의 엄마 무덤이 떠내려갈까 봐 걱정되어 개굴개굴 슬프게 울게 되었다.',
+        '심청전': '마음씨 착하고 효심이 깊은 심청이는 앞을 보지 못하는 아버지를 지극정성으로 모시고 살았다. 어느 날 공양미 삼백 석을 부처님께 바치면 눈을 뜰 수 있다는 말을 듣고 아버지는 크게 기뻐했다. 가난했던 심청이는 아버지를 위해 바다의 신에게 바치는 제물이 되기로 하고 상인들에게 자신을 팔았다. 거친 인당수에 몸을 던진 심청이의 효심에 감동한 용왕은 그녀를 연꽃에 태워 다시 물 위로 올려보냈다. 바다에 뜬 거대한 연꽃은 임금님에게 바쳐졌고, 연꽃에서 나온 심청이는 임금님과 결혼하여 왕비가 되었다. 훗날 심청이는 맹인들을 위한 잔치를 열어 아버지를 다시 만났고, 아버지는 놀라움과 기쁨에 번쩍 눈을 뜨게 되었다.'
+      };
+
+      const DEFAULT_PROMPTS = {
+        character: [
+          '🔄 주인공과 악당의 성격이 정반대!',
+          '🗣️ 악당의 입장(시점)에서 이야기 쓰기',
+          '😅 주인공이 알고 보니 엄청난 허당',
+          '💧 악당에게 숨겨진 짠한 사연이 있음',
+          '🐾 조력자 동물이 엉뚱한 캐릭터로 바뀜',
+          "🎒 원작에 없던 '전학생' 친구 등장",
+          '👹 엉뚱하고 수다쟁이인 도깨비 등장',
+          '🧠 주인공이 남들보다 10배 눈치가 빠름',
+          '👶 주인공과 조연의 나이·역할이 바뀜',
+          '🤝 라이벌이 사실은 주인공의 비밀 팬',
+          '😎 지나치게 자신감 넘치는 조력자 등장',
+          '🕵️ 사건을 파헤치는 호기심 많은 목격자 등장'
+        ],
+        bgModern: [
+          '🏫 우리 학교 6학년 교실',
+          '🍱 점심시간 북적이는 학교 급식실',
+          '🌇 방과 후 텅 빈 학교 복도',
+          '🏀 비 오는 날 시끌벅적한 체육관',
+          '🚌 수학여행 가는 고속버스 안',
+          '📚 시험 전날 조용한 학교 도서관',
+          '🏃 체육대회가 한창인 학교 운동장',
+          '🌙 방과 후 노을 지는 학교 옥상',
+          '🏪 2026년 동네 편의점과 아파트 단지',
+          '💬 밤늦게 울리는 반 단톡방(스마트폰 속)',
+          '🤖 50년 뒤 미래의 AI 스마트 학교',
+          '🎢 주말에 놀러 간 북적이는 놀이공원'
+        ],
+        bgTraditional: [
+          '🌫️ 안개 자욱한 깊은 산속 오솔길',
+          '🌕 보름달 뜬 시끌벅적한 시골 장터',
+          '👹 도깨비들이 밤마다 모이는 고갯길',
+          '🐚 산호초가 빛나는 바닷속 용궁',
+          '☁️ 구름 위 신비로운 선녀 연못',
+          '🌧️ 비가 억수같이 내리는 낡은 초가집',
+          '🏯 임금님이 사는 한양 궁궐 안',
+          '🪵 눈이 펑펑 내리는 산속 나무꾼의 집',
+          '⛩️ 오래된 비밀이 숨겨진 산속 절',
+          '🛶 안개 낀 나루터와 작은 나룻배 위',
+          '🏮 등불이 가득한 조선시대 야시장',
+          '⛰️ 산신령이 지켜보는 신비한 바위산'
+        ],
+        event: [
+          '🔧 중요한 보물·물건이 고장 나거나 뒤바뀜',
+          '🤝 주인공과 악당이 한 팀이 되어 위기 해결',
+          '📣 사소한 오해와 소문으로 큰 소동 발생',
+          '📩 비밀이 담긴 쪽지(또는 소식)가 들킬 위기',
+          '🎁 은혜를 갚으려다 엉뚱한 실수를 저지름',
+          '⏰ 해가 지기(또는 종 치기) 전에 약속을 지켜야 함',
+          '🔍 아끼던 소중한 물건이 감쪽같이 사라짐',
+          '🎭 누군가 다른 사람 행세를 하며 속이려 함',
+          '🏆 마을(또는 학교)을 대표하는 큰 대회가 열림',
+          '🌧️ 갑작스러운 폭풍우로 모두가 한곳에 갇힘',
+          '🔄 주인공과 악당의 처지(상황)가 하루 동안 바뀜',
+          '😮 결말 직전에 아무도 예상 못 한 반전 발생'
+        ],
+        hidden: [
+          '✍️ 비유적 표현(직유·은유) 2개 이상 넣기',
+          '💬 의성어·의태어 5개 이상 생생하게 넣기',
+          '💛 뭉클한 감동이나 따뜻한 교훈 담기',
+          '🎭 원작 소품(떡·꽃신·도끼·박씨 등)을 새롭게 등장시키기',
+          '🗣️ 인물들의 대화문으로 긴장감 살리기',
+          '❓ 이야기의 첫 문장을 질문으로 시작하기',
+          '🏷️ 마지막 문장에 내가 지은 제목 단어 넣기',
+          '🌦️ 날씨나 풍경의 변화로 인물 마음 표현하기',
+          '😲 독자가 깜짝 놀랄 반전 결말로 끝내기',
+          '🐾 예상치 못한 동물의 도움으로 위기 넘기기',
+          '💨 등장인물 중 한 명이 중요한 순간에 실수(또는 방귀!)',
+          '📜 옛날이야기 말투(~하였답니다 / ~했대요) 활용하기'
+        ]
+      };
+
+      const SLOT_META = [
+        { key: 'character', label: '인물 비틀기', short: '인물' },
+        { key: 'background', label: '바뀐 배경', short: '배경' },
+        { key: 'event', label: '돌발 사건', short: '사건' },
+        { key: 'hidden', label: '히든 조건', short: '히든 조건' }
+      ];
+
+      const EDITOR_TAB_META = [
+        { key: 'character', label: '인물 비틀기' },
+        { key: 'bgModern', label: '바뀐 배경 (현대)' },
+        { key: 'bgTraditional', label: '바뀐 배경 (전통)' },
+        { key: 'event', label: '돌발 사건' },
+        { key: 'hidden', label: '히든 조건' }
+      ];
+
+      // ===== App State =====
+      let prompts = loadPrompts();
+      let soundOn = true;
+      let audioCtx = null;
+      let mode = 'single'; // 'single' | 'group'
+      let bgMode = 'modern'; // 'modern' | 'traditional'
+      let selectedFolktale = '흥부와 놀부';
+      let isCustomFolktale = false;
+      let showSummary = false;
+
+      let spinning = false;
+      let activeStopSlot = -1;
+      let roundComplete = false;
+      let chanceLeft = 1;
+      let slotIntervals = [null, null, null, null];
+      let currentValues = ['', '', '', ''];
+      let rerollingSlot = -1;
+      let missionAutoOpenTimer = null;
+
+      let groups = [
+        { id: 'g1', name: '1모둠', result: null },
+        { id: 'g2', name: '2모둠', result: null },
+        { id: 'g3', name: '3모둠', result: null },
+        { id: 'g4', name: '4모둠', result: null }
+      ];
+      let selectedGroupId = 'g1';
+      let nextGroupCounter = 5;
+
+      let timerTotalSeconds = 600;
+      let timerRemaining = 600;
+      let timerInterval = null;
+      let timerRunning = false;
+      let activeEditorTab = 'character';
+
+      // ===== DOM Refs =====
+      const $ = (id) => document.getElementById(id);
+      const soundToggleBtn = $('soundToggleBtn');
+      const soundIconOn = $('soundIconOn');
+      const soundIconOff = $('soundIconOff');
+      const openEditorBtn = $('openEditorBtn');
+      const modeSingleBtn = $('modeSingleBtn');
+      const modeGroupBtn = $('modeGroupBtn');
+      const chanceBadge = $('chanceBadge');
+      const openTimerBtn = $('openTimerBtn');
+      const openMissionBtn = $('openMissionBtn');
+      const openGroupScreenBtn = $('openGroupScreenBtn');
+
+      const folktaleSelect = $('folktaleSelect');
+      const customFolktaleInput = $('customFolktaleInput');
+      const summaryToggleBtn = $('summaryToggleBtn');
+      const summaryToggleLabel = $('summaryToggleLabel');
+      const folktaleSummaryBox = $('folktaleSummaryBox');
+
+      const mainLayout = $('mainLayout');
+      const bgModeModernBtn = $('bgModeModernBtn');
+      const bgModeTraditionalBtn = $('bgModeTraditionalBtn');
+      const spinMainBtn = $('spinMainBtn');
+      const resetBtn = $('resetBtn');
+
+      const groupListEl = $('groupList');
+      const clearGroupsBtn = $('clearGroupsBtn');
+      const newGroupInput = $('newGroupInput');
+      const addGroupBtn = $('addGroupBtn');
+
+      const wheelCards = [0, 1, 2, 3].map((i) => $('wheelCard' + i));
+      const wheelEmojis = [0, 1, 2, 3].map((i) => $('wheelEmoji' + i));
+      const wheelValues = [0, 1, 2, 3].map((i) => $('wheelValue' + i));
+      const wheelHints = [0, 1, 2, 3].map((i) => $('wheelHint' + i));
+
+      // ===== Helpers =====
+      function splitEmojiAndText(str, slotIdx) {
+        const s = String(str || '').trim();
+        const fallbackIcons = [
+          '🎭',
+          bgMode === 'modern' ? '🏫' : '🏯',
+          '⚡',
+          '✨'
+        ];
+        if (!s) return { emoji: fallbackIcons[slotIdx] || '✨', text: '' };
+        const spaceIdx = s.indexOf(' ');
+        if (spaceIdx > 0) {
+          const first = s.slice(0, spaceIdx);
+          const rest = s.slice(spaceIdx + 1).trim();
+          const hasWordChar = /[가-힣a-zA-Z0-9]/.test(first);
+          if (!hasWordChar && rest) {
+            return { emoji: first, text: rest };
+          }
+        }
+        return { emoji: fallbackIcons[slotIdx] || '✨', text: s };
+      }
+
+      const WHEEL_LINE_BREAKS = {
+        // 인물 비틀기 (12)
+        '주인공과 악당의 성격이 정반대!': '주인공과 악당의\n성격이 정반대!',
+        '악당의 입장(시점)에서 이야기 쓰기': '악당의 입장(시점)에서\n이야기 쓰기',
+        '주인공이 알고 보니 엄청난 허당': '주인공이 알고 보니\n엄청난 허당',
+        '악당에게 숨겨진 짠한 사연이 있음': '악당에게 숨겨진\n짠한 사연이 있음',
+        '조력자 동물이 엉뚱한 캐릭터로 바뀜': '조력자 동물이\n엉뚱한 캐릭터로 바뀜',
+        "원작에 없던 '전학생' 친구 등장": "원작에 없던\n'전학생' 친구 등장",
+        '엉뚱하고 수다쟁이인 도깨비 등장': '엉뚱하고 수다쟁이인\n도깨비 등장',
+        '주인공이 남들보다 10배 눈치가 빠름': '주인공이 남들보다\n10배 눈치가 빠름',
+        '주인공과 조연의 나이·역할이 바뀜': '주인공과 조연의\n나이·역할이 바뀜',
+        '라이벌이 사실은 주인공의 비밀 팬': '라이벌이 사실은\n주인공의 비밀 팬',
+        '지나치게 자신감 넘치는 조력자 등장': '지나치게 자신감 넘치는\n조력자 등장',
+        '사건을 파헤치는 호기심 많은 목격자 등장': '사건을 파헤치는\n호기심 많은\n목격자 등장',
+
+        // 바뀐 배경 — 현대 (12)
+        '우리 학교 6학년 교실': '우리 학교\n6학년 교실',
+        '점심시간 북적이는 학교 급식실': '점심시간 북적이는\n학교 급식실',
+        '방과 후 텅 빈 학교 복도': '방과 후 텅 빈\n학교 복도',
+        '비 오는 날 시끌벅적한 체육관': '비 오는 날\n시끌벅적한 체육관',
+        '수학여행 가는 고속버스 안': '수학여행 가는\n고속버스 안',
+        '시험 전날 조용한 학교 도서관': '시험 전날 조용한\n학교 도서관',
+        '체육대회가 한창인 학교 운동장': '체육대회가 한창인\n학교 운동장',
+        '방과 후 노을 지는 학교 옥상': '방과 후 노을 지는\n학교 옥상',
+        '2026년 동네 편의점과 아파트 단지': '2026년 동네 편의점과\n아파트 단지',
+        '밤늦게 울리는 반 단톡방(스마트폰 속)': '밤늦게 울리는\n반 단톡방\n(스마트폰 속)',
+        '50년 뒤 미래의 AI 스마트 학교': '50년 뒤 미래의\nAI 스마트 학교',
+        '주말에 놀러 간 북적이는 놀이공원': '주말에 놀러 간\n북적이는 놀이공원',
+
+        // 바뀐 배경 — 전통 (12)
+        '안개 자욱한 깊은 산속 오솔길': '안개 자욱한\n깊은 산속 오솔길',
+        '보름달 뜬 시끌벅적한 시골 장터': '보름달 뜬\n시끌벅적한 시골 장터',
+        '도깨비들이 밤마다 모이는 고갯길': '도깨비들이 밤마다\n모이는 고갯길',
+        '산호초가 빛나는 바닷속 용궁': '산호초가 빛나는\n바닷속 용궁',
+        '구름 위 신비로운 선녀 연못': '구름 위 신비로운\n선녀 연못',
+        '비가 억수같이 내리는 낡은 초가집': '비가 억수같이 내리는\n낡은 초가집',
+        '임금님이 사는 한양 궁궐 안': '임금님이 사는\n한양 궁궐 안',
+        '눈이 펑펑 내리는 산속 나무꾼의 집': '눈이 펑펑 내리는\n산속 나무꾼의 집',
+        '오래된 비밀이 숨겨진 산속 절': '오래된 비밀이 숨겨진\n산속 절',
+        '안개 낀 나루터와 작은 나룻배 위': '안개 낀 나루터와\n작은 나룻배 위',
+        '등불이 가득한 조선시대 야시장': '등불이 가득한\n조선시대 야시장',
+        '산신령이 지켜보는 신비한 바위산': '산신령이 지켜보는\n신비한 바위산',
+
+        // 돌발 사건 (12)
+        '중요한 보물·물건이 고장 나거나 뒤바뀜': '중요한 보물·물건이\n고장 나거나 뒤바뀜',
+        '주인공과 악당이 한 팀이 되어 위기 해결': '주인공과 악당이\n한 팀이 되어\n위기 해결',
+        '사소한 오해와 소문으로 큰 소동 발생': '사소한 오해와 소문으로\n큰 소동 발생',
+        '비밀이 담긴 쪽지(또는 소식)가 들킬 위기': '비밀이 담긴\n쪽지(또는 소식)가\n들킬 위기',
+        '은혜를 갚으려다 엉뚱한 실수를 저지름': '은혜를 갚으려다\n엉뚱한 실수를 저지름',
+        '해가 지기(또는 종 치기) 전에 약속을 지켜야 함': '해가 지기(또는 종 치기)\n전에 약속을\n지켜야 함',
+        '아끼던 소중한 물건이 감쪽같이 사라짐': '아끼던 소중한 물건이\n감쪽같이 사라짐',
+        '누군가 다른 사람 행세를 하며 속이려 함': '누군가 다른 사람\n행세를 하며\n속이려 함',
+        '마을(또는 학교)을 대표하는 큰 대회가 열림': '마을(또는 학교)을\n대표하는\n큰 대회가 열림',
+        '갑작스러운 폭풍우로 모두가 한곳에 갇힘': '갑작스러운 폭풍우로\n모두가 한곳에 갇힘',
+        '주인공과 악당의 처지(상황)가 하루 동안 바뀜': '주인공과 악당의\n처지(상황)가\n하루 동안 바뀜',
+        '결말 직전에 아무도 예상 못 한 반전 발생': '결말 직전에\n아무도 예상 못 한\n반전 발생',
+
+        // 히든 조건 (12)
+        '비유적 표현(직유·은유) 2개 이상 넣기': '비유적 표현\n(직유·은유)\n2개 이상 넣기',
+        '의성어·의태어 5개 이상 생생하게 넣기': '의성어·의태어\n5개 이상\n생생하게 넣기',
+        '뭉클한 감동이나 따뜻한 교훈 담기': '뭉클한 감동이나\n따뜻한 교훈 담기',
+        '원작 소품(떡·꽃신·도끼·박씨 등)을 새롭게 등장시키기': '원작 소품(떡·꽃신·\n도끼·박씨 등)을\n새롭게 등장시키기',
+        '인물들의 대화문으로 긴장감 살리기': '인물들의 대화문으로\n긴장감 살리기',
+        '이야기의 첫 문장을 질문으로 시작하기': '이야기의 첫 문장을\n질문으로 시작하기',
+        '마지막 문장에 내가 지은 제목 단어 넣기': '마지막 문장에\n내가 지은 제목\n단어 넣기',
+        '날씨나 풍경의 변화로 인물 마음 표현하기': '날씨나 풍경의 변화로\n인물 마음 표현하기',
+        '독자가 깜짝 놀랄 반전 결말로 끝내기': '독자가 깜짝 놀랄\n반전 결말로 끝내기',
+        '예상치 못한 동물의 도움으로 위기 넘기기': '예상치 못한\n동물의 도움으로\n위기 넘기기',
+        '등장인물 중 한 명이 중요한 순간에 실수(또는 방귀!)': '등장인물 중\n한 명이 중요한 순간에\n실수(또는 방귀!)',
+        '옛날이야기 말투(~하였답니다 / ~했대요) 활용하기': '옛날이야기 말투\n(~하였답니다 / ~했대요)\n활용하기'
+      };
+
+      function protectKoreanLine(rawLine) {
+        let html = escapeHtml(rawLine);
+
+        // Protect short parentheticals like (직유·은유), (시점), (상황), (또는 방귀!)
+        // and middle-dot compounds like 보물·물건이, 의성어·의태어 from breaking mid-phrase.
+        html = html.replace(
+          /(\([^)]{1,10}\))|([가-힣a-zA-Z0-9]+(?:·[가-힣a-zA-Z0-9]+)+)/g,
+          '<span class="nowrap">$&</span>'
+        );
+
+        // Bind N개 이상 (e.g., 2개 이상, 5개 이상)
+        html = html.replace(/(\d+개) (이상)/g, '$1&nbsp;$2');
+
+        // Bind trailing 1-syllable Korean bound nouns / verbs to the preceding word
+        html = html.replace(/(^|\s)([가-힣0-9]+) (중|후|위|안|뒤|날|집|절|팬|함|속|등|간|뜬|낀)(?=\s|$|[,.!?)]|<)/g, '$1$2&nbsp;$3');
+
+        // Bind leading 1-syllable Korean modifiers to the following word
+        html = html.replace(/(^|\s)(한|두|세|큰|첫|새|텅|반|종|못|비) ([가-힣0-9]+)/g, '$1$2&nbsp;$3');
+
+        return html;
+      }
+
+      function formatWheelTextHtml(text) {
+        const curated = WHEEL_LINE_BREAKS[text];
+        if (curated) {
+          return curated.split('\n').map(protectKoreanLine).join('<br />');
+        }
+        return protectKoreanLine(text);
+      }
+
+      function setWheelDisplay(idx, fullText) {
+        const { emoji, text } = splitEmojiAndText(fullText, idx);
+        const curated = WHEEL_LINE_BREAKS[text];
+        const lines = (curated || text).split('\n');
+        const maxLineLen = Math.max(...lines.map((l) => l.length), 0);
+
+        wheelEmojis[idx].textContent = emoji;
+        wheelValues[idx].innerHTML = formatWheelTextHtml(text);
+        wheelValues[idx].classList.toggle('size-lg', text.length <= 14 && maxLineLen <= 9);
+        wheelValues[idx].classList.toggle('compact', text.length > 22 || maxLineLen >= 11);
+      }
+
+      function cloneDefaults() {
+        return JSON.parse(JSON.stringify(DEFAULT_PROMPTS));
+      }
+
+      function loadPrompts() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefaults();
+          const parsed = JSON.parse(raw);
+          const merged = cloneDefaults();
+          Object.keys(merged).forEach((k) => {
+            if (Array.isArray(parsed[k]) && parsed[k].length > 0) {
+              merged[k] = parsed[k].map((s) => String(s).trim()).filter(Boolean);
+              if (merged[k].length === 0) merged[k] = [...DEFAULT_PROMPTS[k]];
+            }
+          });
+          return merged;
+        } catch (err) {
+          return cloneDefaults();
+        }
+      }
+
+      function savePrompts() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(prompts));
+        } catch (err) {
+          // ignore quota errors
+        }
+      }
+
+      function getPool(slotIndex) {
+        if (slotIndex === 0) return prompts.character;
+        if (slotIndex === 1) return bgMode === 'modern' ? prompts.bgModern : prompts.bgTraditional;
+        if (slotIndex === 2) return prompts.event;
+        return prompts.hidden;
+      }
+
+      function getEffectiveFolktale() {
+        if (isCustomFolktale) {
+          const val = customFolktaleInput.value.trim();
+          return val || '자유 선택';
+        }
+        return selectedFolktale;
+      }
+
+      function pickRandom(arr, exclude) {
+        if (!arr || arr.length === 0) return '';
+        if (arr.length === 1) return arr[0];
+        const candidates = exclude ? arr.filter((x) => x !== exclude) : arr;
+        const list = candidates.length > 0 ? candidates : arr;
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg) {
+        const container = $('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2200);
+      }
+
+      // ===== Web Audio Sound Effects =====
+      function ensureAudio() {
+        if (!soundOn) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration, type = 'sine', gainVal = 0.08, delay = 0) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      function playTickSound() {
+        playTone(620 + Math.random() * 140, 0.035, 'triangle', 0.025);
+      }
+
+      function playStopSound(step) {
+        const notes = [440, 523.25, 587.33, 659.25];
+        playTone(notes[step] || 523.25, 0.16, 'triangle', 0.09);
+      }
+
+      function playFanfare() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, i) => playTone(n, 0.28, 'triangle', 0.09, i * 0.09));
+      }
+
+      function playTimerBell() {
+        playTone(783.99, 0.45, 'sine', 0.11, 0);
+        playTone(1046.5, 0.55, 'sine', 0.11, 0.22);
+        playTone(1318.5, 0.7, 'sine', 0.1, 0.44);
+      }
+
+      // ===== Folktale Selector =====
+      function renderFolktaleSelect() {
+        const names = Object.keys(FOLKTALE_SUMMARIES);
+        folktaleSelect.innerHTML = '';
+        names.forEach((name) => {
+          const opt = document.createElement('option');
+          opt.value = name;
+          opt.textContent = name;
+          folktaleSelect.appendChild(opt);
+        });
+        const customOpt = document.createElement('option');
+        customOpt.value = '__custom__';
+        customOpt.textContent = '직접 입력...';
+        folktaleSelect.appendChild(customOpt);
+        folktaleSelect.value = selectedFolktale;
+      }
+
+      function updateFolktaleDisplay() {
+        const title = getEffectiveFolktale();
+        if (showSummary) {
+          if (isCustomFolktale) {
+            folktaleSummaryBox.innerHTML = `<strong>${escapeHtml(title)}</strong><br />직접 고른 전래동화의 핵심 줄거리와 등장인물을 떠올리며 바꾸어 쓰기를 시작해 보세요.`;
+          } else {
+            folktaleSummaryBox.innerHTML = `<strong>[${escapeHtml(selectedFolktale)} 원작 줄거리]</strong><br />${escapeHtml(FOLKTALE_SUMMARIES[selectedFolktale])}`;
+          }
+          folktaleSummaryBox.classList.add('show');
+          summaryToggleLabel.textContent = '원작 줄거리 접기';
+          summaryToggleBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          folktaleSummaryBox.classList.remove('show');
+          summaryToggleLabel.textContent = '원작 줄거리 보기';
+          summaryToggleBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      // ===== Background Mode Toggle =====
+      function setBgMode(nextMode) {
+        if (spinning || rerollingSlot !== -1) {
+          showToast('룰렛이 멈춘 뒤에 배경 종류를 바꿀 수 있어요.');
+          return;
+        }
+        bgMode = nextMode;
+        bgModeModernBtn.classList.toggle('active', bgMode === 'modern');
+        bgModeTraditionalBtn.classList.toggle('active', bgMode === 'traditional');
+        wheelCards[1].classList.toggle('bg-modern', bgMode === 'modern');
+        wheelCards[1].classList.toggle('bg-traditional', bgMode === 'traditional');
+
+        currentValues[1] = getPool(1)[0] || '';
+        setWheelDisplay(1, currentValues[1]);
+        showToast(bgMode === 'modern' ? '현대 배경 룰렛으로 바뀌었어요.' : '전통 배경 룰렛으로 바뀌었어요.');
+      }
+
+      // ===== Wheel Rendering & Mechanics =====
+      function setInitialWheelValues() {
+        for (let i = 0; i < 4; i++) {
+          const pool = getPool(i);
+          currentValues[i] = pool[0] || '';
+          setWheelDisplay(i, currentValues[i]);
+        }
+      }
+
+      function updateWheelUI() {
+        chanceBadge.textContent = `글감 바꾸기 찬스: ${chanceLeft}/1 남음`;
+        chanceBadge.classList.toggle('used', chanceLeft === 0);
+
+        openMissionBtn.classList.toggle('hidden', !roundComplete);
+        openGroupScreenBtn.classList.toggle('hidden', mode !== 'group');
+
+        if (spinning) {
+          const meta = SLOT_META[activeStopSlot];
+          spinMainBtn.textContent = `스톱! (${activeStopSlot + 1}/4 ${meta.short})`;
+          spinMainBtn.classList.add('stopping');
+        } else {
+          spinMainBtn.textContent = roundComplete ? '다시 조합하기' : '이야기 조합하기';
+          spinMainBtn.classList.remove('stopping');
+        }
+
+        for (let i = 0; i < 4; i++) {
+          const card = wheelCards[i];
+          const hint = wheelHints[i];
+          const isSpinningThis = slotIntervals[i] !== null;
+
+          card.classList.toggle('spinning', isSpinningThis);
+          card.classList.toggle('active-spin', spinning && activeStopSlot === i);
+          card.classList.toggle('can-reroll', roundComplete && !spinning && rerollingSlot === -1 && chanceLeft > 0);
+
+          if (spinning && activeStopSlot === i) {
+            hint.textContent = '클릭해서 스톱!';
+            hint.className = 'wheel-hint stop-now';
+          } else if (spinning && i < activeStopSlot) {
+            hint.textContent = '결정 완료';
+            hint.className = 'wheel-hint done-tag';
+          } else if (spinning && i > activeStopSlot) {
+            hint.textContent = '대기 중';
+            hint.className = 'wheel-hint';
+          } else if (rerollingSlot === i) {
+            hint.textContent = '다시 뽑는 중';
+            hint.className = 'wheel-hint stop-now';
+          } else if (roundComplete && chanceLeft > 0) {
+            hint.textContent = '클릭해서 바꾸기';
+            hint.className = 'wheel-hint reroll-now';
+          } else if (roundComplete) {
+            hint.textContent = '최종 결정';
+            hint.className = 'wheel-hint done-tag';
+          } else {
+            hint.textContent = '\u00a0';
+            hint.className = 'wheel-hint empty';
+          }
+        }
+      }
+
+      function clearAllIntervals() {
+        for (let i = 0; i < 4; i++) {
+          if (slotIntervals[i] !== null) {
+            clearInterval(slotIntervals[i]);
+            slotIntervals[i] = null;
+          }
+        }
+      }
+
+      function startSpin() {
+        if (rerollingSlot !== -1) return;
+        if (missionAutoOpenTimer) {
+          clearTimeout(missionAutoOpenTimer);
+          missionAutoOpenTimer = null;
+        }
+        clearAllIntervals();
+        spinning = true;
+        roundComplete = false;
+        activeStopSlot = 0;
+        chanceLeft = 1;
+
+        for (let i = 0; i < 4; i++) {
+          const pool = getPool(i);
+          slotIntervals[i] = setInterval(() => {
+            const next = pickRandom(pool, currentValues[i]);
+            currentValues[i] = next;
+            setWheelDisplay(i, next);
+            if (i === activeStopSlot) playTickSound();
+          }, 75);
+        }
+
+        updateWheelUI();
+        showToast('스톱 버튼(또는 스페이스바)을 눌러 하나씩 멈춰 보세요.');
+      }
+
+      function stopCurrentWheel() {
+        if (!spinning || activeStopSlot < 0 || activeStopSlot > 3) return;
+        const idx = activeStopSlot;
+        clearInterval(slotIntervals[idx]);
+        slotIntervals[idx] = null;
+
+        const pool = getPool(idx);
+        if (!currentValues[idx]) {
+          currentValues[idx] = pickRandom(pool);
+          setWheelDisplay(idx, currentValues[idx]);
+        }
+
+        wheelCards[idx].classList.remove('just-stopped');
+        void wheelCards[idx].offsetWidth;
+        wheelCards[idx].classList.add('just-stopped');
+        playStopSound(idx);
+
+        if (idx < 3) {
+          activeStopSlot += 1;
+          updateWheelUI();
+        } else {
+          spinning = false;
+          activeStopSlot = -1;
+          roundComplete = true;
+          updateWheelUI();
+          playFanfare();
+
+          if (mode === 'group') {
+            saveResultToSelectedGroup();
+          }
+
+          missionAutoOpenTimer = setTimeout(() => {
+            openMissionModal();
+          }, 780);
+        }
+      }
+
+      function rerollSingleWheel(idx) {
+        if (spinning || !roundComplete || chanceLeft <= 0 || rerollingSlot !== -1) return;
+        rerollingSlot = idx;
+        chanceLeft = 0;
+        const pool = getPool(idx);
+        const previousVal = currentValues[idx];
+
+        updateWheelUI();
+        let ticks = 0;
+        const maxTicks = 9;
+        slotIntervals[idx] = setInterval(() => {
+          ticks++;
+          const val = pickRandom(pool, ticks === maxTicks ? previousVal : currentValues[idx]);
+          currentValues[idx] = val;
+          setWheelDisplay(idx, val);
+          playTickSound();
+
+          if (ticks >= maxTicks) {
+            clearInterval(slotIntervals[idx]);
+            slotIntervals[idx] = null;
+            rerollingSlot = -1;
+            wheelCards[idx].classList.remove('just-stopped');
+            void wheelCards[idx].offsetWidth;
+            wheelCards[idx].classList.add('just-stopped');
+            playStopSound(idx);
+
+            if (mode === 'group') {
+              saveResultToSelectedGroup(true);
+            }
+            updateWheelUI();
+            showToast(`[${SLOT_META[idx].label}] 글감을 새로 바꿨어요.`);
+          }
+        }, 78);
+      }
+
+      function resetBook() {
+        if (missionAutoOpenTimer) {
+          clearTimeout(missionAutoOpenTimer);
+          missionAutoOpenTimer = null;
+        }
+        clearAllIntervals();
+        spinning = false;
+        activeStopSlot = -1;
+        roundComplete = false;
+        rerollingSlot = -1;
+        chanceLeft = 1;
+        setInitialWheelValues();
+        updateWheelUI();
+        showToast('마법 책이 새로 준비되었어요.');
+      }
+
+      // ===== Group Mode =====
+      function getSelectedGroup() {
+        return groups.find((g) => g.id === selectedGroupId) || groups[0] || null;
+      }
+
+      function saveResultToSelectedGroup(isUpdate = false) {
+        const g = getSelectedGroup();
+        if (!g) return;
+        g.result = {
+          folktale: getEffectiveFolktale(),
+          bgMode,
+          character: currentValues[0],
+          background: currentValues[1],
+          event: currentValues[2],
+          hidden: currentValues[3]
+        };
+        renderGroupList();
+        if (!isUpdate) {
+          showToast(`[${g.name}]의 이야기가 저장되었어요.`);
+        }
+      }
+
+      function renderGroupList() {
+        groupListEl.innerHTML = '';
+        groups.forEach((g) => {
+          const row = document.createElement('div');
+          row.className = 'group-item' + (g.id === selectedGroupId ? ' selected' : '');
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'group-name';
+          nameSpan.textContent = g.name;
+
+          const statusSpan = document.createElement('span');
+          statusSpan.className = 'group-status' + (g.result ? ' done' : '');
+          statusSpan.textContent = g.result ? '완료 ✓' : '대기';
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'group-del-btn';
+          delBtn.textContent = '✕';
+          delBtn.title = '모둠 삭제';
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (groups.length <= 1) {
+              showToast('최소 1개 모둠은 남아 있어야 해요.');
+              return;
+            }
+            groups = groups.filter((item) => item.id !== g.id);
+            if (selectedGroupId === g.id) {
+              selectedGroupId = groups[0].id;
+            }
+            renderGroupList();
+          });
+
+          row.addEventListener('click', () => {
+            selectedGroupId = g.id;
+            renderGroupList();
+          });
+
+          row.append(nameSpan, statusSpan, delBtn);
+          groupListEl.appendChild(row);
+        });
+      }
+
+      function addGroup() {
+        const name = newGroupInput.value.trim() || `${nextGroupCounter}모둠`;
+        nextGroupCounter++;
+        const id = 'g' + Date.now() + Math.floor(Math.random() * 100);
+        groups.push({ id, name, result: null });
+        selectedGroupId = id;
+        newGroupInput.value = '';
+        renderGroupList();
+        showToast(`[${name}]이 추가되었어요.`);
+      }
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        modeSingleBtn.classList.toggle('active', mode === 'single');
+        modeSingleBtn.setAttribute('aria-selected', String(mode === 'single'));
+        modeGroupBtn.classList.toggle('active', mode === 'group');
+        modeGroupBtn.setAttribute('aria-selected', String(mode === 'group'));
+        mainLayout.classList.toggle('group-mode', mode === 'group');
+        updateWheelUI();
+      }
+
+      // ===== Modals =====
+      function openModal(id) {
+        $(id).classList.add('open');
+      }
+
+      function closeModal(id) {
+        $(id).classList.remove('open');
+      }
+
+      function buildMissionText(data) {
+        const bgLabel = data.bgMode === 'modern' ? '현대 배경' : '전통 배경';
+        return [
+          `[전래동화 바꾸어 쓰기 미션]`,
+          `• 원작 전래동화: ${data.folktale}`,
+          `• 배경 종류: ${bgLabel}`,
+          `• 1. 인물 비틀기: ${data.character}`,
+          `• 2. 바뀐 배경: ${data.background}`,
+          `• 3. 돌발 사건: ${data.event}`,
+          `• 4. 히든 조건: ${data.hidden}`,
+          `※ 주의: 혼자만 키득대며 재밌고, 독자들은 불쾌한 이야기는 안 돼요!`
+        ].join('\n');
+      }
+
+      function getCurrentMissionData() {
+        return {
+          folktale: getEffectiveFolktale(),
+          bgMode,
+          character: currentValues[0],
+          background: currentValues[1],
+          event: currentValues[2],
+          hidden: currentValues[3]
+        };
+      }
+
+      function openMissionModal() {
+        const data = getCurrentMissionData();
+        const bgBadgeText = data.bgMode === 'modern' ? '현대 배경' : '전통 배경';
+        const bgBadgeClass = data.bgMode === 'modern' ? 'bg-modern' : 'bg-traditional';
+
+        $('missionMeta').innerHTML = `
+          <span class="meta-pill">원작: ${escapeHtml(data.folktale)}</span>
+          <span class="meta-pill ${bgBadgeClass}">${bgBadgeText}</span>
+        `;
+
+        $('missionGrid').innerHTML = `
+          <div class="mission-item">
+            <div class="mission-item-label">1. 인물 비틀기 (등장인물 설정)</div>
+            <div class="mission-item-text">${escapeHtml(data.character)}</div>
+          </div>
+          <div class="mission-item">
+            <div class="mission-item-label">2. 바뀐 배경 (${bgBadgeText})</div>
+            <div class="mission-item-text">${escapeHtml(data.background)}</div>
+          </div>
+          <div class="mission-item">
+            <div class="mission-item-label">3. 돌발 사건 (이야기 흐름)</div>
+            <div class="mission-item-text">${escapeHtml(data.event)}</div>
+          </div>
+          <div class="mission-item">
+            <div class="mission-item-label">4. 히든 조건 (표현·주제 미션)</div>
+            <div class="mission-item-text">${escapeHtml(data.hidden)}</div>
+          </div>
+        `;
+        openModal('missionModal');
+      }
+
+      function openGroupScreenModal() {
+        const grid = $('groupScreenGrid');
+        grid.innerHTML = '';
+        groups.forEach((g) => {
+          const card = document.createElement('div');
+          card.className = 'group-screen-card';
+          if (!g.result) {
+            card.innerHTML = `
+              <h3>${escapeHtml(g.name)} <span style="font-size:0.78rem; color:var(--ink-soft);">대기</span></h3>
+              <div class="group-screen-empty">아직 뽑기 전이에요</div>
+            `;
+          } else {
+            const bgText = g.result.bgMode === 'modern' ? '현대' : '전통';
+            card.innerHTML = `
+              <h3>${escapeHtml(g.name)} <span style="font-size:0.78rem; color:var(--celadon);">${bgText}</span></h3>
+              <div class="group-screen-row"><span>원작:</span> ${escapeHtml(g.result.folktale)}</div>
+              <div class="group-screen-row"><span>인물:</span> ${escapeHtml(g.result.character)}</div>
+              <div class="group-screen-row"><span>배경:</span> ${escapeHtml(g.result.background)}</div>
+              <div class="group-screen-row"><span>사건:</span> ${escapeHtml(g.result.event)}</div>
+              <div class="group-screen-row"><span>조건:</span> ${escapeHtml(g.result.hidden)}</div>
+            `;
+          }
+          grid.appendChild(card);
+        });
+        openModal('groupScreenModal');
+      }
+
+      async function copyText(text, successMsg) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg);
+        } catch (err) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(successMsg);
+        }
+      }
+
+      // ===== A4 Worksheet Printing =====
+      function buildWorksheetHtml(data, headingSuffix = '') {
+        const bgLabel = data.bgMode === 'modern' ? '현대 배경' : '전통 배경';
+        const linesHtml = Array.from({ length: 10 }, () => '<div class="ws-writing-line"></div>').join('');
+        return `
+          <div class="worksheet-page">
+            <div class="ws-header">
+              <div class="ws-title">전래 동화 바꿔 쓰기${headingSuffix ? ' (' + escapeHtml(headingSuffix) + ')' : ''}</div>
+              <div class="ws-info">이름: ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ) &nbsp;|&nbsp; 날짜: 2026. &nbsp;&nbsp;. &nbsp;&nbsp;.</div>
+            </div>
+
+            <div class="ws-mission-box">
+              <h4>마법 책으로 뽑은 오늘의 미션</h4>
+              <div class="ws-mission-grid">
+                <div><strong>원작:</strong> ${escapeHtml(data.folktale)}</div>
+                <div><strong>배경 구분:</strong> ${bgLabel}</div>
+                <div><strong>1. 인물 비틀기:</strong> ${escapeHtml(data.character)}</div>
+                <div><strong>2. 바뀐 배경:</strong> ${escapeHtml(data.background)}</div>
+                <div><strong>3. 돌발 사건:</strong> ${escapeHtml(data.event)}</div>
+                <div><strong>4. 히든 조건:</strong> ${escapeHtml(data.hidden)}</div>
+              </div>
+            </div>
+
+            <div class="ws-section">
+              <div class="ws-section-title">1. 바꿔 쓸 이야기의 원래 제목</div>
+              <div class="ws-line-box">${escapeHtml(data.folktale)}</div>
+            </div>
+
+            <div class="ws-section">
+              <div class="ws-section-title">2. 바꾼 이야기를 통해 무엇을 전하고 싶나요?</div>
+              <div class="ws-section-note">- 예: 어떤 교훈을 담고 싶다. 뭉클한 감동을 주고 싶다. 다른 등장인물의 입장을 전하고 싶다. 등<br />- 주의: 혼자만 키득대며 재밌고, 독자들은 불쾌한 이야기는 안 됨.</div>
+              <div class="ws-line-box" style="min-height: 54px;"></div>
+            </div>
+
+            <div class="ws-section">
+              <div class="ws-section-title">3. 등장인물 설정 (미션 힌트 참고하여 성격·입장 바꾸기)</div>
+              <div class="ws-line-box" style="min-height: 52px; color:#555;">힌트: ${escapeHtml(data.character)}</div>
+            </div>
+
+            <div class="ws-section">
+              <div class="ws-section-title">4. 배경 설정 (${bgLabel} · 장소나 시대 바꾸기)</div>
+              <div class="ws-line-box" style="min-height: 44px; color:#555;">힌트: ${escapeHtml(data.background)}</div>
+            </div>
+
+            <div class="ws-section">
+              <div class="ws-section-title">5. 이야기의 흐름 (4~6문장)</div>
+              <div class="ws-title-row"><span>제목:</span><div class="ws-title-blank"></div></div>
+              <div class="ws-writing-lines">${linesHtml}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function printSingleWorksheet() {
+        $('printArea').innerHTML = buildWorksheetHtml(getCurrentMissionData(), '');
+        window.print();
+      }
+
+      function printGroupWorksheets() {
+        const completed = groups.filter((g) => g.result);
+        if (completed.length === 0) {
+          showToast('아직 완료된 모둠이 없어요. 먼저 뽑기를 진행해 주세요.');
+          return;
+        }
+        $('printArea').innerHTML = completed
+          .map((g) => buildWorksheetHtml(g.result, g.name))
+          .join('');
+        window.print();
+      }
+
+      // ===== Writing Timer =====
+      function renderTimer() {
+        const mins = Math.floor(timerRemaining / 60);
+        const secs = timerRemaining % 60;
+        const display = $('timerDisplay');
+        display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        display.classList.toggle('done', timerRemaining === 0);
+
+        const pct = timerTotalSeconds > 0 ? (timerRemaining / timerTotalSeconds) * 100 : 0;
+        $('timerProgressBar').style.width = `${Math.max(0, Math.min(100, pct))}%`;
+        $('timerStartPauseBtn').textContent = timerRunning ? '일시정지' : '시작하기';
+      }
+
+      function setTimerMinutes(mins) {
+        const clamped = Math.max(1, Math.min(120, Number(mins) || 10));
+        stopTimer();
+        timerTotalSeconds = clamped * 60;
+        timerRemaining = timerTotalSeconds;
+        $('timerCustomInput').value = clamped;
+        renderTimer();
+      }
+
+      function startTimer() {
+        if (timerRemaining <= 0) timerRemaining = timerTotalSeconds;
+        timerRunning = true;
+        renderTimer();
+        timerInterval = setInterval(() => {
+          timerRemaining--;
+          if (timerRemaining <= 0) {
+            timerRemaining = 0;
+            stopTimer();
+            playTimerBell();
+            showToast('글쓰기 시간이 끝났어요. 마무리해 볼까요?');
+          }
+          renderTimer();
+        }, 1000);
+      }
+
+      function stopTimer() {
+        timerRunning = false;
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        renderTimer();
+      }
+
+      // ===== Teacher Password Gate & Prompt Editor =====
+      function openPasswordModal() {
+        const input = $('passwordInput');
+        const err = $('passwordError');
+        input.value = '';
+        err.textContent = '';
+        openModal('passwordModal');
+        setTimeout(() => input.focus(), 50);
+      }
+
+      function verifyTeacherPassword() {
+        const input = $('passwordInput');
+        const err = $('passwordError');
+        if (input.value.trim() === TEACHER_PASSWORD) {
+          closeModal('passwordModal');
+          renderEditorTabs();
+          renderEditorList();
+          openModal('editorModal');
+        } else {
+          err.textContent = '비밀번호가 올바르지 않습니다.';
+          input.value = '';
+          input.focus();
+        }
+      }
+
+      function renderEditorTabs() {
+        const container = $('editorTabs');
+        container.innerHTML = '';
+        EDITOR_TAB_META.forEach((tab) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'editor-tab' + (activeEditorTab === tab.key ? ' active' : '');
+          btn.textContent = `${tab.label} (${prompts[tab.key].length})`;
+          btn.addEventListener('click', () => {
+            activeEditorTab = tab.key;
+            renderEditorTabs();
+            renderEditorList();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderEditorList() {
+        const list = $('editorList');
+        list.innerHTML = '';
+        const items = prompts[activeEditorTab];
+        items.forEach((itemText, idx) => {
+          const row = document.createElement('div');
+          row.className = 'editor-item-row';
+
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.className = 'editor-item-input';
+          input.value = itemText;
+          input.addEventListener('change', () => {
+            const val = input.value.trim();
+            if (!val) {
+              input.value = prompts[activeEditorTab][idx];
+              return;
+            }
+            prompts[activeEditorTab][idx] = val;
+            savePrompts();
+            syncCurrentPreviewIfNeeded();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'editor-del-btn';
+          delBtn.textContent = '삭제';
+          delBtn.addEventListener('click', () => {
+            if (prompts[activeEditorTab].length <= 1) {
+              showToast('각 목록에는 최소 1개의 글감이 필요해요.');
+              return;
+            }
+            prompts[activeEditorTab].splice(idx, 1);
+            savePrompts();
+            renderEditorTabs();
+            renderEditorList();
+            syncCurrentPreviewIfNeeded();
+          });
+
+          row.append(input, delBtn);
+          list.appendChild(row);
+        });
+      }
+
+      function syncCurrentPreviewIfNeeded() {
+        if (!spinning && !roundComplete) {
+          setInitialWheelValues();
+        }
+      }
+
+      function addEditorItem() {
+        const input = $('editorAddInput');
+        const val = input.value.trim();
+        if (!val) {
+          showToast('추가할 글감을 입력해 주세요.');
+          return;
+        }
+        prompts[activeEditorTab].push(val);
+        input.value = '';
+        savePrompts();
+        renderEditorTabs();
+        renderEditorList();
+        showToast('새 글감이 추가되었어요.');
+      }
+
+      // ===== Event Listeners =====
+      soundToggleBtn.addEventListener('click', () => {
+        soundOn = !soundOn;
+        soundIconOn.classList.toggle('hidden', !soundOn);
+        soundIconOff.classList.toggle('hidden', soundOn);
+        showToast(soundOn ? '효과음을 켰어요.' : '효과음을 껐어요.');
+      });
+
+      modeSingleBtn.addEventListener('click', () => setMode('single'));
+      modeGroupBtn.addEventListener('click', () => setMode('group'));
+
+      folktaleSelect.addEventListener('change', () => {
+        if (folktaleSelect.value === '__custom__') {
+          isCustomFolktale = true;
+          customFolktaleInput.classList.add('show');
+          customFolktaleInput.focus();
+        } else {
+          isCustomFolktale = false;
+          selectedFolktale = folktaleSelect.value;
+          customFolktaleInput.classList.remove('show');
+        }
+        updateFolktaleDisplay();
+      });
+
+      customFolktaleInput.addEventListener('input', updateFolktaleDisplay);
+
+      summaryToggleBtn.addEventListener('click', () => {
+        showSummary = !showSummary;
+        updateFolktaleDisplay();
+      });
+
+      bgModeModernBtn.addEventListener('click', () => setBgMode('modern'));
+      bgModeTraditionalBtn.addEventListener('click', () => setBgMode('traditional'));
+
+      spinMainBtn.addEventListener('click', () => {
+        if (spinning) stopCurrentWheel();
+        else startSpin();
+      });
+
+      resetBtn.addEventListener('click', resetBook);
+
+      wheelCards.forEach((card, idx) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.bg-toggle-pill')) return;
+          if (spinning && activeStopSlot === idx) {
+            stopCurrentWheel();
+          } else if (roundComplete && !spinning && chanceLeft > 0) {
+            rerollSingleWheel(idx);
+          }
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.code !== 'Space' || e.repeat) return;
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON') return;
+        if (document.querySelector('.modal-backdrop.open')) return;
+        if (spinning) {
+          e.preventDefault();
+          stopCurrentWheel();
+        }
+      });
+
+      addGroupBtn.addEventListener('click', addGroup);
+      newGroupInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') addGroup();
+      });
+      clearGroupsBtn.addEventListener('click', () => {
+        groups.forEach((g) => { g.result = null; });
+        renderGroupList();
+        showToast('모든 모둠의 뽑기 기록을 비웠어요.');
+      });
+
+      openMissionBtn.addEventListener('click', openMissionModal);
+      openGroupScreenBtn.addEventListener('click', openGroupScreenModal);
+      openTimerBtn.addEventListener('click', () => openModal('timerModal'));
+      openEditorBtn.addEventListener('click', openPasswordModal);
+
+      $('passwordSubmitBtn').addEventListener('click', verifyTeacherPassword);
+      $('passwordInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') verifyTeacherPassword();
+      });
+
+      document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      $('printMissionBtn').addEventListener('click', printSingleWorksheet);
+      $('copyMissionBtn').addEventListener('click', () => {
+        copyText(buildMissionText(getCurrentMissionData()), '미션 카드 내용이 복사되었어요.');
+      });
+
+      $('printGroupWorksheetsBtn').addEventListener('click', printGroupWorksheets);
+      $('copyAllGroupsBtn').addEventListener('click', () => {
+        const lines = groups.map((g) => {
+          if (!g.result) return `[${g.name}] 아직 뽑기 전`;
+          return `[${g.name}]\n` + buildMissionText(g.result);
+        });
+        copyText(lines.join('\n\n'), '전체 모둠 결과가 복사되었어요.');
+      });
+
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => setTimerMinutes(btn.dataset.preset));
+      });
+      $('timerApplyBtn').addEventListener('click', () => setTimerMinutes($('timerCustomInput').value));
+      $('timerStartPauseBtn').addEventListener('click', () => {
+        if (timerRunning) stopTimer();
+        else startTimer();
+      });
+      $('timerResetBtn').addEventListener('click', () => {
+        stopTimer();
+        timerRemaining = timerTotalSeconds;
+        renderTimer();
+      });
+
+      $('editorAddBtn').addEventListener('click', addEditorItem);
+      $('editorAddInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') addEditorItem();
+      });
+      $('editorRestoreBtn').addEventListener('click', () => {
+        prompts = cloneDefaults();
+        savePrompts();
+        renderEditorTabs();
+        renderEditorList();
+        syncCurrentPreviewIfNeeded();
+        showToast('모든 글감을 기본값으로 복원했어요.');
+      });
+
+      // ===== Initialize =====
+      renderFolktaleSelect();
+      updateFolktaleDisplay();
+      setInitialWheelValues();
+      updateWheelUI();
+      renderGroupList();
+      renderTimer();
+    })();
+  </script>
+</body>
+</html>
